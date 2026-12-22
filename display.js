@@ -14,16 +14,67 @@ async function enter(){
   await root.requestFullscreen({navigationUI:'hide'})
  }else await request.call(root)
 }
+const inAppBrowser=()=>{
+ const ua=navigator.userAgent||''
+ return /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|musical_ly|BytedanceWebview|TikTok|Line\/|Telegram/i.test(ua)
+}
+const detectOS=()=>{
+ const ua=navigator.userAgent||''
+ if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return 'ios'
+ if(/Android/i.test(ua))return 'android'
+ return ''
+}
+const gameUrl=()=>{try{return new URL('./',location.href).href}catch{return location.href}}
+function setupGuide(el){
+ if(!el)return
+ const os=detectOS(),inApp=inAppBrowser(),standalone=installed(),url=gameUrl()
+ if(os)el.dataset.os=os
+ const warn=el.querySelector('.inAppWarn')
+ if(warn)warn.hidden=!inApp||standalone
+ const guide=el.querySelector('.rotateGuide')
+ if(guide)guide.hidden=standalone
+ const tip=el.querySelector('.installedTip')
+ if(tip)tip.hidden=!standalone
+ const label=el.querySelector('.copyUrl')
+ if(label)label.textContent=url.replace(/^https?:\/\//,'')
+ const copyBtn=el.querySelector('.copyLink')
+ if(copyBtn&&!copyBtn.dataset.bound){
+  copyBtn.dataset.bound='1'
+  let timer
+  copyBtn.onclick=async()=>{
+   let ok=false
+   try{await navigator.clipboard.writeText(url);ok=true}catch{}
+   if(!ok){
+    try{
+     const ta=document.createElement('textarea')
+     ta.value=url;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;opacity:0'
+     document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,url.length)
+     ok=document.execCommand('copy');ta.remove()
+    }catch{}
+   }
+   copyBtn.textContent=ok?'Đã sao chép!':'Chọn & sao chép'
+   copyBtn.classList.toggle('copied',ok)
+   clearTimeout(timer)
+   timer=setTimeout(()=>{copyBtn.textContent='Sao chép link';copyBtn.classList.remove('copied')},2200)
+   if(!ok&&label){
+    const range=document.createRange();range.selectNodeContents(label)
+    const sel=getSelection();sel?.removeAllRanges();sel?.addRange(range)
+   }
+  }
+ }
+}
 export function displayControls(resize,pause){
  const btn=document.getElementById('expand'),help=document.getElementById('screenHelp')
  let frame=0,nativeFull=null
+ setupGuide(help)
  if(mobile){
   const hint=document.getElementById('rotateHint'),loader=document.getElementById('loadScene')
   const portrait=matchMedia('(orientation: portrait)')
+  setupGuide(hint)
   const ready=new MutationObserver(()=>{
    if(!loader.hidden)return
    ready.disconnect()
-   if(portrait.matches&&document.getElementById('home').getClientRects().length)hint.showModal()
+   if(portrait.matches&&document.getElementById('home').getClientRects().length){setupGuide(hint);hint.showModal()}
   })
   ready.observe(loader,{attributes:true,attributeFilter:['hidden']})
   portrait.addEventListener('change',()=>{if(hint.open&&!portrait.matches)hint.close()})

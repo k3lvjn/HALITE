@@ -22,7 +22,27 @@
   <g><rect x="29" y="34" width="74" height="40" rx="8"/><path d="M36 50v8M97 51v6"/><path d="m54 60 10-13 6 8 4-5 8 10Z" fill="currentColor" stroke="none"/></g>
  </svg>
  <h2 id="rotateTitle">Xoay ngang để<br>trải nghiệm tốt hơn</h2>
- <form method="dialog"><button>Tiếp tục màn dọc</button></form>
+ <p class="inAppWarn" hidden>Đang mở trong ứng dụng — hãy mở bằng trình duyệt ngoài (<b>Safari / Chrome</b>) để xoay ngang & chơi toàn màn hình.</p>
+ <p class="installedTip" hidden>Tắt <b>Khóa xoay dọc</b> trên điện thoại rồi xoay ngang máy để chơi toàn màn hình.</p>
+ <div class="rotateGuide">
+  <div class="guideStep">
+   <div class="guideHead"><i>1</i><b>Mở bằng trình duyệt bên ngoài</b></div>
+   <p>Nếu mở từ Zalo, Messenger, Facebook, TikTok… nhấn <b>⋯</b> hoặc <b>⋮</b> → chọn <b>Mở bằng Safari / Chrome</b>.</p>
+   <div class="copyRow"><span class="copyUrl"></span><button type="button" class="copyLink">Sao chép link</button></div>
+  </div>
+  <div class="guideStep">
+   <div class="guideHead"><i>2</i><b>Chia sẻ & thêm vào Màn hình chính</b></div>
+   <div class="guideOS">
+    <div class="osCard os-ios"><b>iPhone (Safari)</b> · Nhấn <b>Chia sẻ</b> (□↑) → <b>Thêm vào Màn hình chính</b> → bật <b>Mở dưới dạng ứng dụng web</b> (nếu có) → <b>Thêm</b>.</div>
+    <div class="osCard os-android"><b>Android (Chrome)</b> · Nhấn menu <b>⋮</b> → <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>) → <b>Thêm</b>.</div>
+   </div>
+  </div>
+  <div class="guideStep">
+   <div class="guideHead"><i>3</i><b>Mở lại & xoay ngang máy</b></div>
+   <p>Mở <b>HALITE</b> từ biểu tượng ngoài Màn hình chính, tắt <b>Khóa xoay dọc</b> (nếu bật) rồi xoay ngang.</p>
+  </div>
+ </div>
+ <form method="dialog"><button class="rotateStay">Tiếp tục màn dọc</button></form>
 </dialog>
 <div id="loadScene" role="status" aria-live="polite" aria-busy="true">
  <div class="loadArt"><img alt="" hidden></div>
@@ -228,6 +248,6 @@ addEventListener('unhandledrejection',e=>window.ipc?.postMessage('failure:'+e.re
 <button id="nearbyScenery"><span>Làm dịu cảnh gần nhân vật<small>Cây, cỏ và đá mờ dần khi bạn đến gần.</small></span><b></b></button>
 <button id="applyGraphics" class="primary">Áp dụng</button>
 </dialog>
-<dialog id="screenHelp"><h2>Chơi toàn màn hình</h2><p>Nếu thanh trình duyệt vẫn hiện, mở liên kết game trong Safari hoặc Chrome.</p><p><b>iPhone</b> · Chọn Chia sẻ → Thêm vào Màn hình chính. Bật Mở dưới dạng ứng dụng web nếu có.</p><p><b>Android</b> · Mở menu ⋮ rồi chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính.</p><p>Mở lại HALITE từ biểu tượng trên màn hình chính.</p><form method="dialog"><button class="primary">Đã hiểu</button></form></dialog>
+<dialog id="screenHelp"><h2>Chơi toàn màn hình & xoay ngang</h2><p class="inAppWarn" hidden>Đang mở trong ứng dụng — hãy mở bằng trình duyệt ngoài (<b>Safari / Chrome</b>) để xoay ngang & chơi toàn màn hình.</p><div class="guideStep"><div class="guideHead"><i>1</i><b>Mở bằng trình duyệt bên ngoài</b></div><p>Nếu đang mở trong Zalo, Messenger, Facebook, TikTok… nhấn <b>⋯</b> hoặc <b>⋮</b> → chọn <b>Mở bằng Safari / Chrome</b>.</p><div class="copyRow"><span class="copyUrl"></span><button type="button" class="copyLink">Sao chép link</button></div></div><div class="guideStep"><div class="guideHead"><i>2</i><b>Chia sẻ & thêm vào Màn hình chính</b></div><div class="guideOS"><div class="osCard os-ios"><b>iPhone (Safari)</b> · Nhấn <b>Chia sẻ</b> (□↑) → <b>Thêm vào Màn hình chính</b>. Bật <b>Mở dưới dạng ứng dụng web</b> nếu có → <b>Thêm</b>.</div><div class="osCard os-android"><b>Android (Chrome)</b> · Mở menu <b>⋮</b> → <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b> → <b>Thêm</b>.</div></div></div><div class="guideStep"><div class="guideHead"><i>3</i><b>Mở lại & xoay ngang máy</b></div><p>Mở lại <b>HALITE</b> từ biểu tượng trên màn hình chính, tắt <b>Khóa xoay dọc</b> (nếu bật) để xoay ngang toàn màn hình.</p></div><form method="dialog"><button class="primary">Đã hiểu</button></form></dialog>
 <script type="module" src="./game.js" onerror="window.loadSceneUI.fail()"></script>
 </body></html>
