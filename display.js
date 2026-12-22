@@ -27,12 +27,25 @@ const detectOS=()=>{
 const gameUrl=()=>{try{return new URL('./',location.href).href}catch{return location.href}}
 function setupGuide(el){
  if(!el)return
- const os=detectOS(),inApp=inAppBrowser(),standalone=installed(),url=gameUrl()
- if(os)el.dataset.os=os
+ const os=detectOS()||'ios',inApp=inAppBrowser(),standalone=installed(),url=gameUrl()
+ const selectOS=kind=>{
+  el.dataset.os=kind
+  el.querySelectorAll('.osTab').forEach(tab=>{
+   const on=tab.dataset.tabOs===kind
+   tab.setAttribute('aria-selected',String(on))
+   tab.classList.toggle('active',on)
+  })
+ }
+ selectOS(el.dataset.os||os)
+ el.querySelectorAll('.osTab').forEach(tab=>{
+  if(tab.dataset.bound)return
+  tab.dataset.bound='1'
+  tab.onclick=()=>selectOS(tab.dataset.tabOs)
+ })
  const warn=el.querySelector('.inAppWarn')
  if(warn)warn.hidden=!inApp||standalone
  const guide=el.querySelector('.rotateGuide')
- if(guide)guide.hidden=standalone
+ if(guide)guide.hidden=el.id==='rotateHint'&&standalone
  const tip=el.querySelector('.installedTip')
  if(tip)tip.hidden=!standalone
  const label=el.querySelector('.copyUrl')
@@ -40,6 +53,7 @@ function setupGuide(el){
  const copyBtn=el.querySelector('.copyLink')
  if(copyBtn&&!copyBtn.dataset.bound){
   copyBtn.dataset.bound='1'
+  const textEl=copyBtn.querySelector('span')||copyBtn
   let timer
   copyBtn.onclick=async()=>{
    let ok=false
@@ -52,10 +66,10 @@ function setupGuide(el){
      ok=document.execCommand('copy');ta.remove()
     }catch{}
    }
-   copyBtn.textContent=ok?'Đã sao chép!':'Chọn & sao chép'
+   textEl.textContent=ok?'Đã chép ✓':'Chọn link'
    copyBtn.classList.toggle('copied',ok)
    clearTimeout(timer)
-   timer=setTimeout(()=>{copyBtn.textContent='Sao chép link';copyBtn.classList.remove('copied')},2200)
+   timer=setTimeout(()=>{textEl.textContent='Sao chép';copyBtn.classList.remove('copied')},2200)
    if(!ok&&label){
     const range=document.createRange();range.selectNodeContents(label)
     const sel=getSelection();sel?.removeAllRanges();sel?.addRange(range)
