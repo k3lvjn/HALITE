@@ -25,7 +25,7 @@ import {cards,summary,elementInfo,hues,elements} from './skills.js'
 import {loadShots,bakeShots} from './projectiles.js'
 import {enableNativeShots} from './shotFX.js'
 import {bakeVAT} from './vat.js'
-import {displayControls,fillScreen} from './display.js'
+import {displayControls,fillScreen} from './display.js?v=20261222c'
 import {mobile,compact,governor,combatSteps,pixelRatio,layerScales,profiles,selectPreset,preset} from './mobile.js'
 import {battleHud} from './battleHud.js'
 let adaptive=governor()

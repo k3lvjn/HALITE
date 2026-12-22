@@ -36,11 +36,11 @@ function setupGuide(el){
    tab.classList.toggle('active',on)
   })
  }
- selectOS(el.dataset.os||os)
+ selectOS(el.dataset.userOs||os)
  el.querySelectorAll('.osTab').forEach(tab=>{
   if(tab.dataset.bound)return
   tab.dataset.bound='1'
-  tab.onclick=()=>selectOS(tab.dataset.tabOs)
+  tab.onclick=()=>{el.dataset.userOs=tab.dataset.tabOs;selectOS(tab.dataset.tabOs)}
  })
  const warn=el.querySelector('.inAppWarn')
  if(warn)warn.hidden=!inApp||standalone
