@@ -1,0 +1,154 @@
+/* Shared equipment and progression screens */
+#armory,#passiveTree{--mint:#74efdb;--gold:#ffda96}
+#armory header,#passiveTree header{background:linear-gradient(115deg,#22283b,#111621);border-bottom:1px solid #94e0ec30}
+#armory nav button,#passiveTree .ptTabs button{background:none;border-color:transparent;color:#c9d3e0}
+#armory header nav button[aria-pressed=true],#passiveTree .ptTabs button[aria-pressed=true]{background:#183a43;color:var(--mint);border-color:#61e0d82b;box-shadow:inset 0 -2px var(--mint)}
+body:not(.mobile) #armory .lootWrap{grid-template-columns:minmax(300px,34%) minmax(0,1fr)}
+#armory .inventory{background:#0d101b}
+#armory .items .gunCard{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--rarity) 14%,transparent),transparent 80%),#171b28;border-radius:7px}
+#armory:not(.bulkMode) .items .gunCard:is([data-mark=show],[data-mark=forge]){border-color:#7df4e5;box-shadow:inset 0 0 0 1px #7df4e5;background:linear-gradient(145deg,#204752,#172432)}
+#armory .gunCard[data-mark=worn]{border-color:#537793}
+#armory .gunSheet{background:linear-gradient(155deg,#233042,#141926 48%,#101e28)}
+#armory .lootHead{background:linear-gradient(100deg,#6eeedf0c,transparent)}
+#armory .lootStats{border-radius:6px;background:#0b111d}
+#armory .lootStats>div:first-child b{color:var(--mint)}
+#armory .upgradeBench{background:linear-gradient(160deg,#212433,#111521 62%)}
+#armory .upgradeBench>h3:first-child{display:flex;align-items:center;gap:10px;color:var(--gold)}
+.rankTrack{flex:1;height:6px;background:linear-gradient(90deg,#f5c277 var(--rank),#ffffff20 var(--rank));mask:repeating-linear-gradient(90deg,black 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+#armory .upgradeBench .lootFeedback{background:#0e1421;border-left:2px solid #ffc66f;color:#f0dab3}
+#armory .weaponColumns button:disabled{opacity:1;filter:none;color:#969fb2;background:#1e2330;border-color:#ffffff12}
+#armory .weaponColumns button:is([data-act=equip],[data-act=up],[data-act=forge]):enabled,#passiveTree #ptLearn:enabled{background:linear-gradient(105deg,#50c8ba,#8cf4dc);color:#08202a;border-color:#91ffec}
+#armory .weaponColumns button[data-act=equip]:disabled{color:#89ddcd;background:#183237}
+#armory .weaponColumns button:is([data-act=infuse],[data-act=quick]):enabled{color:#ffdb99;background:#382e23;border-color:#725636}
+#armory .weaponColumns button:is([data-act=scrap],[data-act=bulkStart]):enabled{color:#f3b5ab}
+#armory .weaponColumns button:enabled:hover,#passiveTree button:enabled:hover{filter:brightness(1.15)}
+#armory .weaponColumns .lootCompare:has(.firstGear)::after{display:none}
+#armory .firstGear,#armory .forgeEmpty{font:14px/1.45 Be;color:#b5c4d8;background:#9bd8ff09;padding:12px;border-radius:5px}
+#armory .firstGear{display:grid;gap:8px;border-left:2px solid #56978f}
+#armory .firstGear b{color:var(--mint)}
+#armory .upgradeBench .affixes:has(.forgeEmpty){grid-auto-rows:max-content}
+#passiveTree aside{background:linear-gradient(165deg,#1c2232,#0e131f)}
+#ptDetail .goalsIntro{color:#ffdaa0;font:18px B;margin-bottom:8px}
+#ptDetail .goalGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#ptDetail .goalGrid button{display:flex;align-items:center;text-align:left;gap:6px;padding:8px 5px;color:var(--hue);font:17px/1.15 B;border:1px solid color-mix(in srgb,var(--hue) 35%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--hue) 14%,transparent),transparent);border-radius:6px}
+#ptDetail .goalGrid button:hover{border-color:var(--hue)}
+#ptDetail .goalGrid small{display:block;color:#d1dbeb;font:13px/1.32 B;text-transform:none;letter-spacing:0}
+#ptDetail .goalGrid .ptArt{flex:none;width:24px;height:24px;fill:var(--hue)}
+#ptDetail .backGoals{display:block;color:var(--mint);padding:4px 8px;margin:0 0 7px;font:15px B}
+#passiveTree #ptMessage:not(:empty){color:#ffda98}
+.mobile #armory :is(.firstGear,.forgeEmpty){padding:6px;font:14px/1.2 B;gap:4px}
+@media(orientation:landscape) and (max-height:540px){
+ .mobile #armory .firstGear{font:13px/1.13 B;padding:3px 6px}
+ .mobile #armory .firstGear span:last-child{display:none}
+ .mobile #armory .firstGear:has(button) span{display:none}
+ .mobile #ptDetail .goalGrid button{padding:4px;font-size:15px}
+ .mobile #ptDetail .goalsIntro{font-size:15px;margin-bottom:4px}
+ .mobile #ptDetail .goalGrid{gap:4px}
+}
+
+#armory .items .gunCard[data-mark=raised]{border-color:#846241}
+#armory .items .gunCard .cardTop .gunCheck{color:#88ffea;font:bold 14px/1 sans-serif}
+#armory .weaponColumns .lootCompare .firstGear span{text-align:left}
+.mobile #armory .gunSheet .lootCompare:has(.firstGear)::after{content:none}
+.mobile #armory .gunSheet .lootStats b small{margin-left:4px}
+body:not(.mobile) #armory .weaponColumns :is(.weaponControls,.upgradeBench) button{font-size:clamp(14px,1.07vw,19px)}
+body:not(.mobile) #armory .upgradeBench>[data-act=up]{font-size:clamp(16px,1.2vw,22px)}
+body:not(.mobile) #armory .weaponColumns .lootHead h3{font-size:clamp(18px,1.6vw,30px)}
+body:not(.mobile) #armory .weaponColumns .lootStats{padding-block:5px}
+#armory .weaponColumns .gunModes button[aria-pressed=true]{background:#153841;color:#89ffec;box-shadow:inset 0 -2px #6df4df}
+#armory .weaponColumns .lootCompare .firstGear button{min-height:30px}
+@media(max-height:375px) and (orientation:landscape){
+ .mobile #armory .firstGear span{display:none}
+ .mobile #armory .firstGear:has(button) b{display:none}
+}
+/* Give selection and crafting priority over the comparison table. */
+#armory .invBar [data-act=wideBag],#armory .upgradeBench h3 [data-act=wideBench]{
+ flex:none;white-space:nowrap;color:#8ff6e3;background:#16343b;border-color:#42757c;min-height:30px;padding:4px 9px;font:15px B
+}
+#armory.bulkMode [data-act=wideBag],#armory:has(.materials) [data-act=wideBag]{display:none}
+@media(min-width:960px){
+ body:not(.mobile) #armory:not(.bulkMode) .lootWrap:has(.weaponColumns){grid-template-columns:39.5% minmax(0,1fr)}
+ body:not(.mobile) #armory .weaponColumns{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+ body:not(.mobile) #armory .gunSheet :is(.comparison,.weaponControls){padding-inline:clamp(8px,.8vw,15px)}
+ body:not(.mobile) #armory .gunSheet :is(.comparison p,.signature,.lootCompare,.firstGear){font-size:clamp(12px,.84vw,15px);line-height:1.28}
+ body:not(.mobile) #armory .gunSheet .lootHead img{max-width:29%;height:clamp(40px,6vh,74px)}
+ body:not(.mobile) #armory .weaponColumns .lootHead h3{font-size:clamp(16px,1.16vw,22px)}
+ body:not(.mobile) #armory .gunSheet .lootStats b{font-size:clamp(16px,1.1vw,21px)}
+ body:not(.mobile) #armory .gunSheet .lootStats>div{padding:1px;font-size:clamp(10px,.72vw,13px)}
+ body:not(.mobile) #armory .gunSheet .weaponControls button{font-size:clamp(12px,.92vw,17px);white-space:normal}
+ body:not(.mobile) #armory .gunSheet .gunModes{gap:3px}
+ body:not(.mobile) #armory .upgradeBench{padding:clamp(12px,1.25vw,24px);gap:4px}
+ body:not(.mobile) #armory .upgradeBench>:is([data-act=up],[data-act=forge]),body:not(.mobile) #armory .targeted .gunModes button{min-height:clamp(40px,5.3vh,58px);font-size:clamp(16px,1.24vw,23px)}
+ body:not(.mobile) #armory .weaponColumns .affixes{grid-auto-rows:clamp(40px,5vh,58px)}
+ body:not(.mobile) #armory .upgradeBench .affixes .lootMod button{min-height:32px;padding-inline:12px;font-size:clamp(14px,1.08vw,20px)}
+ body:not(.mobile) #armory .upgradeBench .lootMod{font-size:clamp(13px,1.08vw,19px)}
+ body:not(.mobile) #armory .items .gunTitle{font:clamp(13px,.92vw,17px) B}
+ body:not(.mobile) #armory .items .gunCard img{height:clamp(44px,6.5vh,82px)}
+}
+@media(orientation:landscape){
+ .mobile #armory[data-tab=inventory]:not(.bulkMode) .lootWrap:not(:has(.materials)){grid-template-columns:42% minmax(0,1fr)}
+ .mobile #armory[data-tab=forge]:not(.bulkMode) .lootWrap:not(:has(.materials)){grid-template-columns:32% minmax(0,1fr)}
+ .mobile #armory .invBar [data-act=wideBag] span{display:none}
+ .mobile #armory .invBar [data-act=wideBag]{padding:0 7px;font-size:18px}
+ .mobile #armory .invBar{gap:4px}
+ .mobile #armory .invBar [data-act=bulk]{padding:2px 5px}
+}
+@media(orientation:landscape) and (min-width:720px) and (min-height:350px){
+ .mobile #armory[data-tab=forge] .weaponColumns{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+ .mobile #armory[data-tab=forge] .comparison :is(.statHeader,.lootHead small){display:none}
+ .mobile #armory[data-tab=forge] .comparison .lootCompare{font:12px/1.05 B}
+ .mobile #armory[data-tab=forge] .comparison .lootStats b{font-size:14px}
+ .mobile #armory[data-tab=forge] .comparison .lootStats>div{font-size:11px}
+ .mobile #armory[data-tab=forge] .comparison .sectionLine p{font-size:11px}
+ .mobile #armory[data-tab=forge] .gunPager button{width:28px}
+ .mobile #armory[data-tab=forge] .comparison .lootStats b small{margin-left:2px;font-size:10px}
+ .mobile #armory[data-tab=forge] .weaponControls button{font-size:12px}
+ .mobile #armory[data-tab=forge] .upgradeBench .lootFeedback{min-height:25px}
+ .mobile #armory[data-tab=forge] .upgradeBench [data-act=up]{min-height:36px;font-size:17px}
+ .mobile #armory[data-tab=forge] .upgradeBench .gunModes button{min-height:33px;font-size:14px}
+ .mobile #armory[data-tab=forge] .weaponColumns .lootMod button{min-width:48px;padding-inline:7px}
+}
+@media(orientation:portrait) and (min-height:800px){
+ .mobile #armory:not(.bulkMode) .lootWrap:not(:has(.materials)){grid-template-rows:clamp(234px,28dvh,292px) minmax(0,1fr)}
+}
+.mobile #armory .upgradeBench h3 [data-act=wideBench]{font:13px B;padding:2px 6px;min-height:28px}
+.mobile #armory .upgradeBench>h3:first-child{gap:6px}
+#armory[data-wide] .lootWrap{min-width:0}
+#armory[data-wide=bag] .lootWrap,#armory[data-wide=bench] .lootWrap{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+#armory[data-wide=bag] .specs,#armory[data-wide=bench] :is(.inventory,.gunSheet){display:none!important}
+#armory[data-wide=bag] .items .gunCard small{display:block;font:13px/1.1 B}
+#armory[data-wide=bag] .items .gunCard .gunTitle{font:16px/1.1 B}
+#armory[data-wide=bag] .items .gunCard img{max-height:96px}
+body:not(.mobile) #armory[data-wide=bag] .items{grid-template-columns:repeat(auto-fill,minmax(174px,1fr));gap:10px}
+#armory[data-wide=bench] .weaponColumns{display:flex!important;justify-content:center}
+#armory[data-wide=bench] .upgradeBench{width:100%;max-width:1440px;margin:auto;min-height:0;height:100%;border:0;padding-inline:clamp(4px,1.4vw,26px)}
+#armory[data-wide=bench] .upgradeBench>h3:first-child{font-size:clamp(19px,2.1vw,30px)}
+@media(min-width:740px){
+ #armory[data-wide=bench] .weaponColumns .affixes:has(.lootMod){--mod-cols:2;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3vw}
+ #armory[data-wide=bench] .upgradeBench .lootMod{padding-inline:4px}
+}
+
+#armory .gunPager{white-space:nowrap;flex:none}
+#armory .upgradeBench h3 button:focus-visible,#armory .invBar [data-act=wideBag]:focus-visible{outline:2px solid #ffe1a3;outline-offset:1px}
+@media(orientation:landscape) and (min-width:820px){
+ .mobile #armory .invBar [data-act=wideBag] span{display:inline}
+ .mobile #armory .invBar [data-act=wideBag]{font-size:14px}
+}
+@media(orientation:landscape) and (min-width:720px) and (min-height:350px){
+ .mobile #armory[data-tab=forge] .gunSheet .lootStats b small{display:block;margin:1px 0 0}
+ .mobile #armory[data-tab=forge] .gunSheet .lootStats>div{padding:2px 0}
+ .mobile #armory[data-tab=forge] .comparison .lootCompare [data-rows]{grid-auto-rows:21px}
+ .mobile #armory[data-tab=forge] .gunSheet .comparison .lootHead h3{font-size:15px}
+ .mobile #armory[data-tab=forge] .comparison .sectionLine p{line-height:1.04}
+ .mobile #armory[data-tab=forge] .upgradeBench .lootFeedback{font-size:13px}
+}
+@media(min-width:960px) and (max-width:1160px){
+ body:not(.mobile) #armory .gunSheet .lootHead img{display:none}
+ body:not(.mobile) #armory .gunSheet .lootStats>div{font:12px/1.1 B}
+ body:not(.mobile) #armory .gunSheet .lootCompare .statHeader{font:12px B}
+ body:not(.mobile) #armory .gunSheet .lootCompare [data-rows]{grid-auto-rows:27px}
+}
+@media(orientation:portrait) and (max-height:740px){
+ .mobile #armory .invBar [data-act=wideBag]{font-size:13px}
+ .mobile #armory .invBar [data-act=bulk]{font-size:13px;padding-inline:5px}
+}

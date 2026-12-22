@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="app192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>HALITE • Đồng Muối Đỏ</title>
+<meta name="theme-color" content="#0c0f1b"><link rel="icon" href="mark.svg">
+<link rel="preload" href="assets/cover.webp" as="image"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="passiveTree.css">
+<link rel="stylesheet" href="interface.css">
+<link rel="stylesheet" href="touch.css">
+<link rel="stylesheet" href="loading.css">
+<link rel="stylesheet" href="gearUx.css">
+<link rel="stylesheet" href="lessons.css">
+</head>
+<body>
+<dialog id="rotateHint" aria-labelledby="rotateTitle">
+ <svg viewBox="0 0 132 108" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M19 56a47 47 0 0 1 44-46m-9-6 10 6-8 9M113 52a47 47 0 0 1-44 46m9 6-10-6 8-9" opacity=".7"/>
+  <g><rect x="29" y="34" width="74" height="40" rx="8"/><path d="M36 50v8M97 51v6"/><path d="m54 60 10-13 6 8 4-5 8 10Z" fill="currentColor" stroke="none"/></g>
+ </svg>
+ <h2 id="rotateTitle">Xoay ngang để<br>trải nghiệm tốt hơn</h2>
+ <form method="dialog"><button>Tiếp tục màn dọc</button></form>
+</dialog>
+<div id="loadScene" role="status" aria-live="polite" aria-busy="true">
+ <div class="loadArt"><img alt="" hidden></div>
+ <div class="loadText">
+  <div class="loadLabel">ĐỒNG MUỐI ĐỎ</div>
+  <h1>HALITE</h1>
+  <div class="loadTrack" aria-hidden="true"><i></i></div>
+  <div class="loadPhase">Đang mở game…</div>
+  <div class="loadRecovery" hidden><button type="button">Tải lại</button><a href="./">Menu chính</a></div>
+ </div>
+</div>
+<script>
+{
+ const root=document.getElementById('loadScene')
+ const find=selector=>root.querySelector(selector)
+ const art=find('img'),status=find('.loadPhase'),actions=find('.loadRecovery')
+ const source=location.href
+ let guard,version=0
+ function wait(){
+  clearTimeout(guard)
+  guard=setTimeout(()=>{actions.hidden=false;status.textContent='Đang tải lâu hơn dự kiến…'},30000)
+ }
+ window.loadSceneUI={
+  stage(text,n){
+   root.hidden=false
+   status.textContent=text
+   root.style.setProperty('--progress',n+'%')
+   wait()
+  },
+  enter(name,room,gate,color){
+   version++
+   root.classList.add('island')
+   root.style.setProperty('--accent',color)
+   art.onerror=()=>{art.hidden=true}
+   art.src='assets/gates/'+gate+'.webp';art.hidden=false
+   find('.loadLabel').textContent='SINH TỒN　/　'+room.toUpperCase()
+   find('h1').textContent=name
+   this.stage('Đang dựng địa hình…',18)
+  },
+  ready(){
+   const stamp=++version
+   this.stage('Sẵn sàng',100)
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(stamp!==version)return
+    clearTimeout(guard);root.hidden=true
+    root.setAttribute('aria-busy','false')
+   }))
+  },
+  fail(){
+   version++;clearTimeout(guard)
+   status.textContent='Không tải được game. Kiểm tra kết nối rồi thử lại.'
+   actions.hidden=false;root.setAttribute('aria-busy','false')
+  }
+ }
+ find('button').onclick=()=>location.replace(source)
+ addEventListener('pageshow',event=>{if(event.persisted){clearTimeout(guard);root.hidden=true}})
+ wait()
+}
+</script>
+<style>html,body,body #world{background:transparent!important}</style>
+<script>
+addEventListener('error',e=>window.ipc?.postMessage('failure:'+(e.message||e.target.src)),true)
+addEventListener('unhandledrejection',e=>window.ipc?.postMessage('failure:'+e.reason))
+</script>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2 21 12 5 22Z"/></symbol>
+<symbol id="controls" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8c2.5 2.2 2.5 5.8 0 8m3-11c4 3.8 4 10.2 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="max" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M9 21H3v-6m18 0v6h-6"/></symbol>
+<symbol id="min" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M9 21v-6H3m18 0h-6v6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 7-6 7S6 13 6 8zM6 5H2c0 5 2 6 5 6m11-6h4c0 5-2 6-5 6m-5 4v5m-5 1h10"/></symbol>
+<symbol id="dash" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9-12 6 6-6 6" stroke-width="3"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M7 7q-5 5 0 10M17 7q5 5 0 10M4 4q-7 8 0 16M20 4q7 8 0 16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.5h4.5L10 3h4l2.5 3.5H21a1 1 0 0 1 1 1v11a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-11a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></symbol>
+</defs></svg>
+<canvas id="terrain"></canvas><div id="sceneryTone" aria-hidden="true"></div><canvas id="world"></canvas>
+<canvas id="fx"></canvas>
+<div id="sky"></div>
+<section id="home">
+<div id="dust"></div>
+<div id="hero">
+<svg id="title" viewBox="0 0 490 106" role="img" aria-label="HALITE">
+<g transform="translate(14 0) skewX(-7)" fill="currentColor">
+<path d="M0 2h23v39h33V2h23v102H56V62H23v42H0z"/>
+<path fill-rule="evenodd" d="M83 104 115 2h34l32 102h-25l-5-19h-38l-5 19Zm35-39h28l-14-48Z"/>
+<path d="M188 2h24v81h42v21h-66ZM263 2h24v102h-24ZM296 2h85v21h-31v81h-23V23h-31ZM389 2h81v21h-57v19h50v20h-50v21h57v21h-81Z"/>
+</g></svg>
+<div class="subtitle"><i></i>ĐẢO NGUYỆT TUYỀN<i></i></div>
+<div class="choices">
+<div id="heroes" role="group" aria-label="Chọn nhân vật">
+ <span>NHÂN VẬT</span>
+</div>
+<div id="heroInfo" aria-live="polite"></div>
+<button class="primary" id="endless" disabled><span>Sinh tồn · 9 map</span></button>
+<button class="primary" id="journey" disabled><span>Đi cảnh · 9 màn</span></button>
+<div class="ptEntry"><button id="training" class="outline" disabled>Sân tập · DPS</button><button id="passives" class="outline" disabled>Cây kỹ năng</button></div>
+<div class="gearRow"><button id="homeArmory" class="outline" disabled>Trang bị</button><button id="homeForge" class="outline" disabled>Xưởng nâng cấp</button></div>
+<div class="modeRow"><button id="herbarium" class="outline">Thư viện & tạo map</button><button id="guide" class="outline"><svg><use href="#controls"/></svg>Hướng dẫn</button></div>
+</div>
+<div id="msg" aria-live="polite"></div>
+</div>
+
+<div id="webModes"><button id="swarm" disabled>Biển quái</button><button id="crowdTest">Thử 1.000 quái</button></div>
+<button id="showcase" disabled><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>Mô hình 3D</button>
+<div id="best"><svg><use href="#trophy"/></svg>Kỷ lục <b id="record">000000</b>
+<button id="newGame" disabled>Chơi lại từ đầu</button></div>
+</section>
+<section id="archive" aria-label="Mô hình 3D" hidden>
+ <div class="roomTitle">HALITE <i></i> MÔ HÌNH 3D</div>
+ <button id="backHome" aria-label="Đóng"><svg><use href="#close"/></svg></button>
+ <div id="exhibitTabs" role="group" aria-label="Loại mô hình">
+  <button id="showHeroes">Nhân vật</button><button id="showCreatures">Quái vật</button>
+ </div>
+ <div id="still"><canvas id="previewRig"></canvas></div>
+ <div class="museum" aria-live="polite">
+  <div id="spec"></div>
+  <h2 id="subject"></h2>
+  <div id="exhibitSkill"></div>
+  <p id="bio"></p>
+  <div id="exhibitPassive"></div>
+ </div>
+ <div id="roster" role="group" aria-label="Chọn mô hình"></div>
+ <div id="lensButtons">
+  <button id="shrink" aria-label="Thu nhỏ mô hình">−</button>
+  <button id="spin">Tự xoay</button>
+  <button id="magnify" aria-label="Phóng to mô hình">+</button>
+ </div>
+ <div id="pipeline">Kéo để xoay　·　Cuộn để thu phóng</div>
+</section>
+<div id="hud" hidden>
+<div class="stats"><div class="life"><strong>+</strong> <b id="hp">100</b> / <span id="maxHp">100</span></div><div class="bar"><i id="health"></i></div><div class="stamina" role="meter" aria-label="Thể lực chạy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div><div class="points"><span id="score">000000</span> ĐIỂM</div></div>
+<div id="wave"><span id="round">ĐỢT 01 / 03</span><small id="left">18 MỤC TIÊU</small><div id="soulScore" hidden></div><div id="rays" hidden></div><div id="meter" hidden><div><b id="dps">0</b> DPS · 3s</div><small id="lastHit"></small><small id="totalHit"></small><div class="labActions"><button id="buildLab">Skill</button><button id="resetLab">Đo lại</button></div></div><button id="pace" aria-label="Bật hoặc tắt xem chậm"  aria-pressed="false" hidden>V　Xem chậm 0,5×</button><div class="stamina" role="meter" aria-label="Thể lực chạy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i></i></div><div id="energy" hidden><span id="progress"></span><div class="bar"><i id="charge"></i></div></div><div class="bar" id="boss" hidden><i></i></div></div>
+<section id="loadout" aria-label="Đổi súng">
+ <div class="selection"><strong>ĐỔI SÚNG</strong><small>Nhấn 1–7 hoặc chọn ô</small><canvas aria-hidden="true" width="224" height="64" id="ammoArt"></canvas><output aria-live="polite"></output><b id="boundElement" hidden></b></div>
+ <div class="slots"></div>
+</section>
+<div id="autoControls">
+<div id="buildStatus"></div><div id="stanceBuff"></div>
+<button id="runToggle" aria-pressed="false" title="Tắt chạy và đi bộ để cộng 15% tỷ lệ chí mạng."><kbd>Shift</kbd>Chạy<b>Tắt</b></button>
+<button id="sitToggle" aria-pressed="false" title="Khi ngồi, đòn chí mạng gây 230% sát thương."><kbd>Ctrl</kbd>Ngồi<b>Tắt</b></button>
+<button id="autoFire" aria-pressed="false" title="Tự bắn quái gần nhất trong tầm. Giữ chuột để tự ngắm."><kbd>T</kbd>Tự bắn<b>Tắt</b></button>
+<button id="autoPulse" aria-pressed="false" title="Dùng Xung kích khi có quái trong tầm và đã hồi chiêu."><kbd>G</kbd>Tự xung kích<b>Tắt</b></button>
+</div>
+<div id="actions">
+<button id="duckBtn" aria-label="Khom hoặc trượt" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="17" cy="6" r="2"/><path d="m20 13-5 1-3-5-6 6 7 1-1 5M6 15l3 6H3"/></svg><span>KHOM</span></button>
+<button data-skill="dash"><svg><use href="#dash"/></svg><span>LƯỚT</span><kbd>SPACE</kbd><b></b></button>
+<button data-skill="pulse"><svg><use href="#pulse"/></svg><span>XUNG</span><kbd>E</kbd><b></b></button>
+<button data-skill="heroSkill" id="heroSkillBtn"><svg><use href="#pulse"/></svg><span>CHIÊU</span><kbd>X</kbd><b></b></button>
+</div>
+<div id="runeTracker" hidden role="status" aria-live="polite" aria-atomic="true">
+ <svg viewBox="0 0 64 64" aria-hidden="true" fill="none">
+  <circle cx="32" cy="32" r="28" fill="#112934" stroke="#c9a563" stroke-width="2"/>
+  <circle cx="32" cy="32" r="22" stroke="#ffda89" stroke-dasharray="12 5.28"/>
+  <path d="M32 1 40 24 63 32 40 40 32 63 24 40 1 32 24 24Z" stroke="#fee3a0" stroke-width="1.5" fill="#29615e"/>
+  <path d="M32 11 44 32 32 53 20 32Z" fill="#122531" stroke="currentColor" stroke-width="2"/>
+  <path d="M32 20 39 32 32 44 25 32Z" fill="currentColor"/><path d="M32 20V32H25Z" fill="white"/>
+ </svg>
+ <div><strong id="runeFound"></strong><small id="runeCharged"></small></div>
+ <div id="runeNews" hidden></div>
+</div>
+<div id="hint">WASD di chuyển　·　Shift bật/tắt chạy　·　Space lướt　·　Ctrl ngồi / đứng</div>
+<div id="notice"></div><div id="banner"></div><div id="damage"></div>
+</div>
+<div id="photo" hidden>
+ <div class="photobar">
+  <button id="leave">Trở lại</button>
+  <button id="light" title="Đổi ánh sáng (L)"><svg><use href="#sun"/></svg><span>Hoàng hôn</span></button>
+  <button id="less" aria-label="Thu nhỏ">−</button>
+  <button id="more" aria-label="Phóng to">+</button>
+  <button id="capture"><svg><use href="#camera"/></svg>Lưu ảnh</button>
+ </div>
+ <div class="phototip">Kéo để di chuyển　·　Cuộn để thu phóng</div>
+</div>
+<div id="tools"><span id="fpsCounter">— FPS</span>
+<button id="graphicsBtn" disabled aria-label="Chất lượng đồ họa" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>Đồ họa<b></b></button>
+<button id="photoBtn" hidden title="Chế độ ảnh (F)" aria-label="Chế độ ảnh"><svg><use href="#camera"/></svg></button>
+<button id="audioBtn" aria-label="Âm thanh" title="Âm thanh (M)"><svg><use href="#audio"/></svg></button>
+<button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình"><svg><use href="#max"/></svg></button>
+<button id="hold" aria-label="Tạm dừng" title="Tạm dừng (Esc)" hidden><svg><use href="#pause"/></svg></button>
+</div>
+<div id="modal" hidden><section role="dialog" aria-modal="true" aria-labelledby="heading"><div id="panel"></div></section></div>
+<dialog id="saveMenu" aria-labelledby="saveTitle">
+ <h2 id="saveTitle">Chơi lại từ đầu?</h2>
+ <p>Bắt đầu ở màn 1 với 0 linh hồn, súng cơ bản và cây kỹ năng chưa nâng. Kỷ lục, nhân vật và cài đặt cũng trở về mặc định.</p>
+ <p>Game giữ lại bản lưu ngay trước lần đặt lại. Các bản đồ bạn tạo và cách gán 9 map vẫn giữ nguyên.</p>
+ <p id="saveError" role="alert" hidden></p>
+ <button id="startNew" class="primary">Bắt đầu mới</button>
+ <button id="restoreSave" hidden>Khôi phục bản lưu trước</button>
+ <button id="cancelReset">Hủy</button>
+</dialog>
+<dialog id="graphics" aria-labelledby="graphicsTitle">
+<header><h2 id="graphicsTitle">Đồ họa & Âm thanh</h2><button id="closeGraphics" aria-label="Đóng"><svg><use href="#close"/></svg></button></header>
+<div id="levels" role="group" aria-label="Mức đồ họa"></div>
+<div class="audioSliders">
+ <label><span>Nhạc nền <b id="musicVal">42%</b></span><input id="musicVol" type="range" min="0" max="100" value="42"></label>
+ <label><span>Hiệu ứng (SFX) <b id="sfxVal">75%</b></span><input id="sfxVol" type="range" min="0" max="100" value="75"></label>
+</div>
+<p id="graphicsNote" aria-live="polite"></p>
+<button id="nearbyScenery"><span>Làm dịu cảnh gần nhân vật<small>Cây, cỏ và đá mờ dần khi bạn đến gần.</small></span><b></b></button>
+<button id="applyGraphics" class="primary">Áp dụng</button>
+</dialog>
+<dialog id="screenHelp"><h2>Chơi toàn màn hình</h2><p>Nếu thanh trình duyệt vẫn hiện, mở liên kết game trong Safari hoặc Chrome.</p><p><b>iPhone</b> · Chọn Chia sẻ → Thêm vào Màn hình chính. Bật Mở dưới dạng ứng dụng web nếu có.</p><p><b>Android</b> · Mở menu ⋮ rồi chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính.</p><p>Mở lại HALITE từ biểu tượng trên màn hình chính.</p><form method="dialog"><button class="primary">Đã hiểu</button></form></dialog>
+<script type="module" src="./game.js" onerror="window.loadSceneUI.fail()"></script>
+</body></html>

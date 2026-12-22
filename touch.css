@@ -1,0 +1,691 @@
+/* Touch layout. The stage stays at the visual viewport height on rotation. */
+html:has(body.mobile){background:#0c0f1b;color-scheme:dark;min-height:100lvh}
+body.mobile{background:#0c0f1b;height:var(--vh,100dvh);--edge-l:max(10px,var(--safe-left));--edge-r:max(10px,var(--safe-right));--edge-b:max(8px,var(--safe-bottom));--gap:clamp(5px,1dvh,10px)}
+.mobile #home:not([hidden]){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;
+ gap:var(--gap) 9px;align-items:center;justify-items:stretch;isolation:isolate;
+ padding:calc(var(--top) + 47px) max(5vw,var(--edge-r)) var(--edge-b) max(5vw,var(--edge-l));
+ background:linear-gradient(0deg,#0c0f1be6,#100f1959 62%,#0a0a1514);
+}
+.mobile #home #dust{z-index:-1}
+.mobile #home :is(#hero,.choices){display:contents}
+.mobile #home :where(#title,.subtitle,#heroes,#heroInfo,.ptEntry,.gearRow,.modeRow,#best){grid-column:1/-1}
+.mobile #home #title{width:min(57vw,30dvh);justify-self:center}
+.mobile #home .subtitle{width:min(65vw,34dvh);justify-self:center;font-size:12px;margin:0}
+.mobile #home #heroes{gap:4px;margin:0}
+.mobile #home #heroes>span,.mobile #home .heroDetails kbd,.mobile #home .heroSheetHead{display:none}
+.mobile #home #heroes button{padding:4px 0;min-height:0;font:clamp(10px,2.85vw,13px)/1.1 B;letter-spacing:0;gap:3px;min-width:0;justify-content:center}
+.mobile #home #heroes .lockedHero small{font:11px/1.1 B}
+.mobile #home #heroes img{width:clamp(25px,5dvh,48px);height:clamp(25px,5dvh,48px)}
+.mobile #home #heroInfo{margin:0}
+.mobile #home .heroSheet{--icon:38px;padding:6px 8px;gap:3px 7px;font:clamp(11px,1.45dvh,14px)/1.32 Be}
+.mobile #home .heroDetails>div{display:flex;flex-wrap:wrap;gap:2px 9px}
+.mobile #home .heroDetails small{display:inline;white-space:normal}
+.mobile #home .heroDetails b{font-size:1.3em}
+.mobile #home .heroTrial{min-height:32px;padding:4px 9px}
+.mobile #home :is(.ptEntry,.gearRow,.modeRow){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0;padding:0;border:none}
+.mobile #home .choices :is(.outline,.primary,#guide){
+ width:100%;margin:0;min-height:0;height:clamp(36px,5.7dvh,54px);
+ font:clamp(14px,1.95dvh,19px)/1.1 B;letter-spacing:.02em;color:#f8f2f1;background:#171625c9;
+}
+.mobile #home .choices .primary{height:clamp(42px,7dvh,64px);font-size:clamp(16px,2.2dvh,24px)}
+.mobile #home :is(#best,#showcase,#webModes){position:static;transform:none;display:flex;justify-content:center;align-items:center;margin:0;gap:6px;width:100%}
+.mobile #home #best{font-size:14px;min-height:36px}
+.mobile #home #newGame{margin-left:auto;padding:6px 9px;font-size:14px}
+.mobile #home #webModes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.22fr 1.15fr;gap:6px}
+.mobile #home #webModes button{width:100%;min-height:36px;padding:3px;font:14px B;white-space:nowrap;letter-spacing:0;background:#10111fc4}
+.mobile #home #showcase svg{width:16px;height:16px}
+.mobile #home #msg:not(:empty){position:absolute;left:var(--edge-l);top:var(--top);bottom:auto;margin:0;max-width:31vw;font-size:11px}
+@media(orientation:portrait) and (max-height:720px){
+ .mobile #home:not([hidden]){padding-inline:12px;gap:5px 8px}
+ .mobile #home #title{position:absolute;width:26vw;top:calc(var(--top) + 6px);left:12px}
+ .mobile #home .subtitle,.mobile #home #showcase svg{display:none}
+ .mobile #home #webModes button{font-size:12px}
+ .mobile #home #heroes img{height:24px;width:24px}
+ .mobile #home .heroSheet{font-size:10.5px}
+ .mobile #home #msg:not(:empty){top:44%;z-index:2;max-width:90%;background:#111629;padding:8px}
+}
+@media(orientation:landscape){
+ .mobile #home:not([hidden]){
+  padding:var(--top) max(3vw,var(--edge-r)) var(--edge-b) max(3vw,var(--edge-l));
+  grid-template-columns:1.1fr .5fr .5fr;grid-template-rows:1fr 1fr 1fr .89fr .89fr .89fr 1fr;
+  gap:clamp(4px,1.35dvh,12px) 7px;align-content:stretch;
+  background:linear-gradient(90deg,#0b0e1dc9,#1314262e 52%,#0b0e1d84)
+ }
+ .mobile #home #title{grid-area:1/1/2/2;width:min(23vw,50dvh);justify-self:start}
+ .mobile #home .subtitle{display:none}
+ .mobile #home #heroes{grid-area:2/1/4/2}
+ .mobile #home #heroes img{width:min(5vw,9.5dvh);height:min(5vw,9.5dvh)}
+ .mobile #home #heroes button{font-size:clamp(10px,1.5vw,15px)}
+ .mobile #home #heroInfo{grid-area:4/1/7/2}
+ .mobile #home #best{grid-area:7/1/8/2}
+
+ .mobile #home .ptEntry{grid-area:4/2/5/4}
+ .mobile #home .gearRow{grid-area:5/2/6/4}
+ .mobile #home .modeRow{grid-area:6/2/7/4}
+ .mobile #home #webModes{grid-area:7/2/8/4}
+ .mobile #home .choices :is(.primary,.outline,#guide){height:clamp(32px,10.7dvh,58px);letter-spacing:0}
+ .mobile #home .choices .primary{height:clamp(36px,12dvh,74px);font-size:clamp(17px,4.8dvh,26px)}
+ .mobile #home #msg:not(:empty){left:31%;max-width:29%;background:#10121bde;padding:5px}
+}
+@media(orientation:landscape) and (max-height:370px){
+ .mobile #home .heroSheet{font-size:10px;padding:3px 5px;--icon:28px}
+ .mobile #home .heroTrial{min-height:25px}
+ .mobile #home #heroes img{width:22px;height:22px}
+ .mobile #home #heroes .lockedHero small{font-size:9px}
+ .mobile #home #webModes button,.mobile #home .choices .outline{font-size:12px}
+ .mobile #home #showcase svg,.mobile #home #guide svg{display:none}
+}
+/* Keep the navigation, selection and launch action in one viewport. */
+.mobile #modal:has(.lobby,.breakView,.manual,.labList){padding:0}
+.mobile #modal section:has(.lobby,.breakView,.manual,.labList){
+ margin:0;border:0;border-radius:0;width:100%;height:var(--vh,100dvh);max-width:none;max-height:none;overflow:hidden;
+ background:radial-gradient(ellipse at 80% 90%,#132834,transparent 68%),linear-gradient(135deg,#2b293a,#12121e 55%)
+}
+.mobile #modal #panel:has(.lobby,.breakView,.manual,.labList){
+ display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;gap:0;
+ padding:var(--top) var(--edge-r) var(--edge-b) var(--edge-l);overflow:auto;touch-action:pan-y;
+}
+.mobile #modal #panel:has(.lobby)>.eyebrow{display:none}
+.mobile #modal #panel:has(.lobby)>h2{font-size:clamp(22px,3.2dvh,36px);margin:0;line-height:1.1;text-align:left}
+.mobile #panel .lobby{display:flex;flex-direction:column;flex:1;min-height:0;gap:var(--gap)}
+.mobile #panel .lobby .balance{position:absolute;top:var(--top);right:var(--edge-r);font-size:16px}
+.mobile #panel .lobbyNav{flex:none;justify-content:space-between;flex-wrap:nowrap;gap:5px;margin:0}
+.mobile #panel .lobbyNav button{min-height:38px;font:clamp(14px,1.9dvh,19px)/1 B;margin:0;padding:3px 2px;letter-spacing:0}
+.mobile #panel .lobby .islands{flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:5px}
+.mobile #panel .islands button{height:100%;min-height:0}
+.mobile #panel .islands button b{font-size:clamp(15px,2.4dvh,22px)}
+.mobile #panel .islands button img{position:absolute;inset:3% 5% 17%;width:90%;height:80%}
+.mobile #panel .islands button span{position:absolute;bottom:3%;font-size:14px;text-shadow:0 1px 3px #000}
+.mobile #panel .rooms{margin:0;gap:4px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.mobile #panel .rooms button{min-height:44px;font:16px B;line-height:1.05;padding:4px 0;flex-direction:column;gap:3px}
+.mobile #panel .rooms small{font:12px B;line-height:1}
+.mobile #panel .missionBrief{display:grid;gap:5px;padding:0;text-align:left}
+.mobile #panel .missionBrief b{font-size:17px}
+.mobile #panel .missionBrief b span{font-size:14px}
+.mobile #panel .missionBrief small,.mobile #panel .gunAdvice,.mobile #panel .lobbyFoot small{font:clamp(11px,1.5dvh,14px)/1.35 Be;margin:2px 0}
+.mobile #panel .factors{display:flex;align-items:center;gap:0;justify-content:space-evenly;width:100%;margin:0}
+.mobile #panel .factors>div{flex:1;text-align:center;padding:0 2px;font:13px B}
+.mobile #panel .factors strong{display:inline;font:16px B;margin-left:5px}
+.mobile #panel .lobbyFoot{flex:none;flex-wrap:nowrap;gap:7px;padding-top:6px;margin-top:auto}
+.mobile #panel .lobbyFoot button{min-height:40px;padding:4px 6px;font:15px B}
+.mobile #panel .lobbyFoot .loadSummary{display:none}
+.mobile #panel .lobbyFoot #launch{flex:1;height:clamp(42px,6dvh,62px);min-width:0;font:clamp(15px,2.2dvh,21px) B;letter-spacing:.015em}
+.mobile #modal .armSpace{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px;flex:1;min-height:0;margin:0}
+.mobile #modal .armSpace #rack{grid-area:auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:5px;height:100%;min-height:0}
+.mobile #modal .armSpace #rack button{display:flex;gap:2px;align-items:center;justify-content:center;padding:3px;min-height:0;height:100%;line-height:1.1}
+.mobile #modal .armSpace #rack img{height:clamp(34px,7dvh,90px);min-height:0;width:96%;object-fit:contain}
+.mobile #modal .armSpace #rack b{font-size:17px}
+.mobile #modal .armSpace #rack .gunTag{font-size:12px}
+.mobile #modal .armSpace #rack .gunTag em{display:block;font-size:11px;border:none;padding:0;margin:0}
+.mobile #modal .armSpace #rack small{font:12px/1.1 B;padding:0}
+.mobile #modal .armSpace #rack kbd{display:none}
+.mobile #modal #rack .gunBest{font:11px B;top:2px;right:2px;padding:1px 5px}
+.mobile #modal .armSpace #gearInfo{grid-area:auto;min-width:0;min-height:0;align-self:stretch;margin:0}
+.mobile #panel .gunPreview.copies{min-height:0;height:auto;margin:0;padding:6px;gap:5px;align-self:stretch}
+.mobile #panel .copies small{min-height:0;margin:0;font:11px/1.28 Be}
+.mobile #panel .copyList{grid-template-rows:none;grid-auto-rows:minmax(34px,4.8dvh);gap:3px}
+.mobile #panel .copyList button{grid-template-columns:auto 1fr auto auto;gap:6px;font:12px B;padding:0 5px}
+.mobile #panel .copyList button span:first-of-type{display:block}
+.mobile #panel .copyHead b{font-size:16px}
+.mobile #panel .copyFoot,.mobile #panel .copyNav{font:14px B;padding:0;min-height:24px}
+.mobile #panel .copyNav button,.mobile #panel .copyFoot button{min-height:33px}
+@media(orientation:landscape){
+ .mobile #modal #panel:has(.lobby)>h2{position:absolute;font-size:19px;top:calc(var(--top) + 6px)}
+ .mobile #panel .lobbyNav{margin:0 105px 0 152px}
+ .mobile #panel .lobby .balance{top:calc(var(--top) + 8px);font:15px B}
+ .mobile #panel .lobby .islands{grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+ .mobile #panel .missionBrief{grid-template-columns:minmax(0,1fr) 31%;align-items:center;gap:8px}
+ .mobile #panel .missionBrief small,.mobile #panel .lobby .gunAdvice{font-size:11px}
+ .mobile #panel .missionBrief .factors strong{display:block;margin:2px 0}
+ .mobile #modal .armSpace{grid-template-columns:1.27fr minmax(286px,1fr);grid-template-rows:minmax(0,1fr)}
+ .mobile #modal .armSpace #rack img{height:42%;max-height:82px}
+ .mobile #modal .armSpace #rack small{font:11px B}
+ .mobile #modal .armSpace #gearInfo{align-self:stretch;align-content:center}
+ .mobile #panel .copies .copyList{grid-auto-rows:32px}
+ .mobile #panel .gunPreview.copies{gap:3px}
+ .mobile #panel .copyNav button,.mobile #panel .copyFoot button{min-height:30px}
+ .mobile #panel .lobbyFoot #launch{flex:0 1 43%}
+}
+@media(orientation:landscape) and (max-width:735px){
+ .mobile #modal #panel:has(.lobby)>h2{display:none}
+ .mobile #panel .lobbyNav{margin-left:0}
+}
+@media(max-height:385px),(orientation:portrait) and (max-height:710px){
+ .mobile #modal .armSpace #rack small,.mobile #panel .copies>small{display:none}
+ .mobile #panel .gunPreview.copies{padding:4px;gap:3px}
+ .mobile #panel .copyList{grid-auto-rows:32px}
+ .mobile #panel .rooms button{min-height:36px}
+ .mobile #panel .lobbyFoot #launch{height:39px}
+ .mobile #panel .missionBrief .factors{display:none}
+ .mobile #panel .missionBrief{grid-template-columns:1fr}
+ .mobile #panel .missionBrief small,.mobile #panel .lobby .gunAdvice{font-size:10.5px}
+}
+
+.mobile #home .choices #endless{background:linear-gradient(107deg,#05837a,#0d534f);color:#c0fff4;font:clamp(17px,2.5dvh,24px) B;letter-spacing:.07em;grid-column:1/-1;height:clamp(44px,7dvh,74px)}
+
+.mobile #home .modeRow #guide{grid-column:1/-1;border:1px solid #ffe8e065}
+.mobile #home .heroDetails>div{flex-direction:row;align-items:center;justify-content:start}
+.mobile #home #heroInfo .heroTrial{min-height:32px}
+.mobile #home #webModes{order:3}
+.mobile #home #best{order:4}
+.mobile #modal section:has(.lobby #rack){width:100vw}
+@media(orientation:landscape){
+ .mobile #home .choices #endless{grid-area:2/2/4/4;height:clamp(50px,17dvh,96px);font-size:clamp(18px,5dvh,26px)}
+ .mobile #home .choices .ptEntry{grid-area:4/2/5/4}
+ .mobile #home .choices .gearRow{grid-area:5/2/6/4}
+ .mobile #home .choices .modeRow{grid-area:6/2/7/4}
+ .mobile #home #heroInfo .heroSheet{font-size:clamp(10px,2.8dvh,14px)}
+}
+/* Inventory stays in a separate pane from item actions. */
+.mobile #armory[open],.mobile #graphics[open]{
+ width:100vw;max-width:none;height:var(--vh,100dvh);max-height:none;padding:var(--top) var(--edge-r) var(--edge-b) var(--edge-l);margin:0;
+ display:flex;flex-direction:column;gap:6px;overflow:hidden;border:none;border-radius:0;
+ background:linear-gradient(125deg,#272737,#101120);color:#fff
+}
+.mobile #armory header{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:0 0 5px;height:auto}
+.mobile #armory header h2{display:none}
+.mobile #armory header nav{display:flex;gap:4px;flex-wrap:nowrap}
+.mobile #armory :is(button,select){min-height:35px;margin:0;padding:3px 7px;font:14px/1.1 B}
+.mobile #armory header b{margin-left:auto;font:16px B}
+.mobile #armory .lootWrap{flex:1;min-height:0;height:auto;grid-template-columns:minmax(215px,33%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px}
+.mobile #armory .inventory{min-width:0;min-height:0;background:none}
+.mobile #armory .items{flex:1;display:grid;align-content:stretch;min-height:0;margin:0;padding:0;gap:4px;overflow:hidden;scrollbar-gutter:auto}
+.mobile #armory .invBar{margin:0 0 5px;padding:0;background:none}
+.mobile #armory .invBar select{flex:1;width:auto;min-width:0;padding-inline:6px}
+.mobile #armory .invBar button{width:auto;padding:3px 8px;font-size:14px}
+.mobile #armory .items .gunCard{min-height:0;width:100%;height:100%;gap:1px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;line-height:1.02;position:relative}
+.mobile #armory .items .gunCard[hidden]{display:none}
+.mobile #armory .gunCard .cardTop{position:static;line-height:1;height:14px}
+.mobile #armory .gunCard img{min-height:0;width:94%;height:38%;margin:0;flex:1;object-fit:contain}
+.mobile #armory .items .gunMeta{display:block;width:100%;text-align:center;font:12px/1.1 B}
+.mobile #armory .gunCard .gunTitle{font:12px/1.1 B}
+.mobile #armory .gunCard .gunFlags{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block;font:11px/1.1 B}
+.mobile #armory .items .gunCard small{display:none}
+.mobile #armory .bagPages,.mobile #armory .gunPager:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;font:15px B}
+.mobile #armory .bagPages{padding-top:5px}
+.mobile #armory .bagPages button{flex:0 1 32%;font-size:22px;height:33px}
+.mobile #armory .specs{min-height:0;padding:0;overflow:auto;touch-action:pan-y}
+.mobile #armory .specs:has(.weaponColumns){overflow:hidden}
+.mobile #armory .weaponColumns,.mobile #armory .gunSheet{display:flex;flex-direction:column;min-height:0;height:100%;gap:5px}
+.mobile #armory[data-tab=inventory] .upgradeBench,.mobile #armory[data-tab=forge] .gunSheet{display:none}
+.mobile #armory .comparison,.mobile #armory .upgradeBench{display:flex;flex-direction:column;flex:1;min-height:0;gap:4px;padding:0;overflow:visible}
+.mobile #armory .lootHead{gap:7px}
+.mobile #armory .lootHead img{height:42px;max-width:25%}
+.mobile #armory :is(.lootHead,.upgradeBench) h3{font:18px B;margin:0}
+.mobile #armory :is(.comparison,.upgradeBench) :is(small,p,.signature,.lootFeedback,.lootMod,.statHeader){margin:0;font:12px/1.32 Be}
+.mobile #armory .signature,.mobile #armory .lootFeedback{padding:4px 6px}
+.mobile #armory .signature small{display:none}
+.mobile #armory .lootStats>div{font:13px/1.1 B;padding:3px 0}
+.mobile #armory .lootStats b{font:18px/1.08 B}
+.mobile #armory .lootStats b small{font-size:11px;display:inline;margin-left:3px}
+.mobile #armory .sectionLine{display:flex;justify-content:space-between;align-items:center;gap:3px;min-height:22px}
+.mobile #armory .lootCompare{flex:1;min-height:0;display:flex;flex-direction:column;margin:0;font:12px Be}
+.mobile #armory .lootCompare :is(.statHeader,[data-rows]>div){padding:0;grid-template-columns:1fr 19% 23%}
+.mobile #armory .weaponColumns [data-rows]{flex:1;display:grid;align-content:start;grid-auto-rows:23px;min-height:0;overflow:hidden}
+.mobile #armory .weaponColumns .affixes{grid-auto-rows:40px}
+.mobile #armory .lootMod{padding:1px;flex-wrap:nowrap;gap:5px}
+.mobile #armory .gunPager button{height:29px;width:36px;min-height:0;font-size:19px;padding:0}
+.mobile #armory .weaponControls{position:relative;flex:none;padding:4px 0 0;border-top:1px solid #ffffff21}
+.mobile #armory .mainActions,.mobile #armory .gunModes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.mobile #armory .weaponControls .gunModes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mobile #armory .weaponControls button,.mobile #armory .upgradeBench button{padding:2px 3px;font-size:14px;white-space:normal}
+.mobile #armory .modesTitle,.mobile #armory .targeted p{margin:4px 0;font:14px B}
+.mobile #armory .targeted{padding-bottom:4px}
+.mobile #armory .upgradeBench [data-act=up]{padding:5px;font-size:17px;min-height:38px}
+.mobile #armory .salvagePrompt{position:absolute;inset:auto 0 0;padding:10px;z-index:1;background:#201c28;border:1px solid #ffbb77}
+.mobile #armory.bulkMode .lootWrap,.mobile #armory .lootWrap:has(.materials){grid-template:100%/100%}
+.mobile #armory.bulkMode .specs,.mobile #armory .lootWrap:has(.materials) .inventory{display:none}
+.mobile #armory .bulkBar{padding:0 0 4px}
+.mobile #armory .bulkTiers{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mobile #armory .bulkFoot{padding:4px}
+@media(orientation:portrait){
+ .mobile #armory header{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:4px}
+ .mobile #armory header b{margin:0}
+ .mobile #armory header nav{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mobile #armory header [data-act=exit]{min-width:70px}
+ .mobile #armory .lootWrap{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(172px,33dvh,370px) minmax(0,1fr);gap:6px}
+ .mobile #armory .weaponControls button{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:440px),(orientation:portrait) and (max-height:715px){
+ .mobile #armory .lootHead img,.mobile #armory .lootHead small,.mobile #armory .modesTitle,.mobile #armory .lootCompare .statHeader{display:none}
+ .mobile #armory .comparison{gap:2px}
+ .mobile #armory .weaponControls button,.mobile #armory .upgradeBench .gunModes button{font:13px/1 B;min-height:30px}
+ .mobile #armory .weaponControls .gunModes{margin-top:4px}
+ .mobile #armory .lootCompare [data-rows]{grid-auto-rows:19px}
+ .mobile #armory .lootFeedback,.mobile #armory .signature{font-size:11px}
+ .mobile #armory .upgradeBench .gunModes button{min-height:31px}
+ .mobile #armory .upgradeBench [data-act=up]{min-height:32px}
+}
+@media(orientation:portrait) and (max-height:715px){
+ .mobile #armory .lootWrap{grid-template-rows:172px minmax(0,1fr)}
+}
+.mobile #graphics[open]{justify-content:center;gap:clamp(6px,1.4dvh,15px)}
+.mobile #graphics header{margin:0}
+.mobile #graphics #levels{display:grid;gap:6px;grid-template-columns:1fr;margin:0}
+.mobile #graphics #levels button{min-height:0;height:clamp(38px,6.5dvh,66px);margin:0;padding:3px 9px}
+.mobile #graphics .audioSliders,.mobile #graphics #nearbyScenery,.mobile #graphics #graphicsNote,.mobile #graphics #applyGraphics{margin:0;min-height:0}
+.mobile #graphics #applyGraphics{height:clamp(40px,6dvh,60px)}
+.mobile #graphics #graphicsNote{font:13px/1.4 Be}
+@media(orientation:landscape){
+ .mobile #graphics[open]{display:grid;grid-template: auto auto auto auto auto / minmax(0,1fr) minmax(0,1.2fr);gap:6px 14px;align-content:space-evenly}
+ .mobile #graphics header{grid-column:1/-1}
+ .mobile #graphics #levels{grid-area:2/1/6/2;grid-template-rows:repeat(5,minmax(0,1fr))}
+ .mobile #graphics #levels button{width:100%;height:100%;min-height:36px}
+ .mobile #graphics #levels small{font-size:11px}
+ .mobile #graphics .audioSliders{gap:5px;padding:6px}
+ .mobile #graphics #nearbyScenery{font-size:15px;padding:7px}
+ .mobile #graphics #nearbyScenery small{display:none}
+ .mobile #graphics #graphicsNote{font:12px/1.28 Be}
+}
+/* HUD panels have distinct anchors so notices never cover the level bar. */
+.mobile.playing #fpsCounter{display:none}
+.mobile #hud #wave{padding:4px 6px;min-width:0;max-width:33vw}
+.mobile #hud #wave small{font-size:11px}
+.mobile #hud #runeTracker{left:var(--edge-l);top:calc(var(--top) + 80px);font-size:12px;gap:5px;padding:4px 6px}
+.mobile #hud #autoControls{top:calc(var(--top) + 56px);right:var(--edge-r);gap:4px}
+.mobile #hud #autoControls button{min-height:35px;background:#151724dc;border:1px solid #ffffff30;padding:4px 6px}
+.mobile #hud #autoControls button[aria-pressed=true]{background:#103434dc;border-color:#7ee0cb9e}
+.mobile #hud #notice{top:calc(var(--top) + 147px)}
+.mobile #hud #buildStatus,.mobile #hud #stanceBuff{font-size:12px;max-width:130px;overflow-wrap:anywhere}
+.mobile #hud #actions{gap:6px;right:var(--edge-r)}
+@media(orientation:portrait){
+ .mobile #hud #runeTracker{top:calc(var(--top) + 110px)}
+ .mobile #hud #autoControls{top:calc(var(--top) + 55px)}
+ .mobile #hud #autoControls button{width:clamp(92px,25vw,110px);font-size:12px}
+ .mobile #hud #notice{top:calc(var(--top) + 185px)}
+ .mobile #hud #actions{bottom:calc(var(--safe-bottom) + 210px)}
+ .mobile #hud .stats{width:27vw;max-width:112px}
+ .mobile #hud #actions button{width:54px;height:54px}
+ .mobile #hud #runeNews{white-space:normal;width:150px}
+}
+@media(orientation:landscape){
+ .mobile:not(.practice) #hud #wave{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:6px;font-size:14px}
+ .mobile:not(.practice) #hud #wave :is(#round,#left,#boss,#energy,.stamina){grid-column:1/-1}
+ .mobile:not(.practice) #hud #wave :is(#rays,#soulScore,#energy){margin:1px 0;font-size:11px}
+ .mobile:not(.practice) #hud #wave .bar{margin:2px 0}
+ .mobile #hud #notice{top:calc(var(--top) + 88px);max-width:45vw;font-size:11px;padding:5px}
+ .mobile #hud #actions{bottom:calc(126px + var(--safe-bottom))}
+ .mobile #hud #runeTracker{top:calc(var(--top) + 78px)}
+ .mobile #hud #autoControls :is(#buildStatus,#stanceBuff){position:absolute;right:110px;min-width:70px}
+ .mobile #hud #autoControls #stanceBuff{top:34px}
+}
+@media(orientation:landscape) and (max-height:350px){
+ .mobile #hud #actions{bottom:calc(var(--safe-bottom) + 120px);gap:4px}
+ .mobile #hud #actions button{width:44px;height:44px}
+ .mobile #hud #autoControls{display:flex;top:calc(var(--top) + 48px)}
+ .mobile #hud #autoControls button{min-height:32px;gap:3px;font-size:12px}
+ .mobile #hud #autoControls :is(#buildStatus,#stanceBuff){right:180px}
+}
+/* Passives. Selecting a node returns to Skills, with actions pinned below. */
+.mobile #passiveTree[open]{grid-template:48px minmax(0,1fr)/minmax(0,1fr) min(49%,460px);padding:env(safe-area-inset-top) var(--safe-right) var(--safe-bottom) var(--safe-left);height:var(--vh,100dvh)}
+.mobile #passiveTree header{grid-column:1/-1;gap:6px;padding:2px 8px}
+.mobile #passiveTree header small,.mobile #passiveTree #ptHint{display:none}
+.mobile #passiveTree header h2{font-size:16px}
+.mobile #passiveTree header .ptBank{font:14px B;gap:4px}
+.mobile #passiveTree aside{padding:7px 10px;min-height:0;overflow:hidden;display:flex;gap:5px}
+.mobile #passiveTree .ptTabs{order:-1;grid-template-columns:repeat(3,1fr);gap:3px;margin:0}
+.mobile #passiveTree .ptRead{flex:1;min-height:0;overflow:auto;touch-action:pan-y}
+.mobile #passiveTree aside:not(.pointsView)>:is(.ptMeter,.ptRow:not(:last-child),#ptProgress,#ptBuy){display:none}
+.mobile #passiveTree aside.pointsView :is(.ptRead,#ptLearn){display:none}
+.mobile #passiveTree aside :is(.ptRow,.ptMeter,#ptProgress,#ptMessage,#ptActive){margin:0}
+.mobile #passiveTree aside #ptProgress{font:12px/1.3 Be}
+.mobile #passiveTree aside #ptBuy{min-height:35px;padding:5px 10px;font-size:16px}
+.mobile #passiveTree aside #ptMessage{min-height:0;padding:0;font-size:12px}
+.mobile #passiveTree aside #ptMessage:empty{display:none}
+.mobile #passiveTree aside button,.mobile #passiveTree aside #ptLearn{min-height:34px;height:auto;padding:3px 6px;font:15px/1.1 B}
+.mobile #passiveTree aside .ptTitle{font-size:17px;gap:6px;margin:3px 0}
+.mobile #passiveTree aside .ptArt{width:28px;height:28px}
+.mobile #passiveTree aside :is(p,.ptPath,.special,#ptActive,.gain,.loss){font:12px/1.3 Be;margin:4px 0}
+.mobile #passiveTree .ptTools{left:6px;bottom:6px}
+@media(orientation:portrait){
+ .mobile #passiveTree[open]{grid-template:50px minmax(0,1.12fr) minmax(270px,1fr)/100%}
+ .mobile #passiveTree header h2{font-size:14px}
+ .mobile #passiveTree header .ptBank{font-size:13px}
+}
+/* Keep the two sections of the pause menu independent. */
+.mobile #modal #panel:has(.breakView,.manual)>.eyebrow{display:none}
+.mobile #modal #panel:has(.breakView,.manual)>h2{font-size:22px;margin:0 0 4px}
+.mobile #modal #panel .breakView,.mobile #modal #panel .manual{flex:1;min-height:0;gap:12px;grid-template-columns:1fr 1fr;margin-bottom:6px;overflow:auto;touch-action:pan-y}
+.mobile #modal #panel .breakView>div{min-width:0;overflow:auto;max-height:none;padding:0;touch-action:pan-y}
+.mobile #modal #panel :is(.manual,.breakView) h3{font-size:16px;margin:0 0 4px}
+.mobile #modal #panel :is(.manual,.breakView) p{font:12px/1.4 Be;margin:0 0 5px}
+.mobile #modal #panel .breakView .settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.mobile #modal #panel .breakView .settings button{display:flex;justify-content:space-between;letter-spacing:0;text-align:left;padding:4px;font:14px/1.1 B;min-height:39px;gap:4px}
+.mobile #modal .breakView .heroSheet{--icon:32px;font-size:11px;gap:3px;margin:2px 0 5px;padding:5px}
+.mobile #modal .breakView .heroDetails kbd{display:none}
+.mobile #modal #panel .breakView+.lobbyFoot .primary{height:40px}
+.mobile #modal #panel:has(.manual)>.primary{min-height:38px;padding:6px;height:auto;margin:0}
+.mobile #modal #panel:has(.manual) .lobbyNav{margin:0}
+.mobile #modal #panel .manual{align-content:start;gap:5px 15px}
+.mobile #modal #panel .manual>div{padding:4px 0;max-height:none;font-size:14px}
+@media(orientation:portrait){
+ .mobile #modal #panel .breakView,.mobile #modal #panel .manual{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+ .mobile #modal #panel .manual{grid-template-rows:auto}
+}
+.mobile.practice #modal section:has(.labList){width:100vw;max-height:var(--vh,100dvh)}
+.mobile.practice #modal #panel:has(.labList){max-height:none;gap:6px;display:flex;overflow:hidden}
+.mobile.practice #modal #panel:has(.labList) h2{font:22px B;margin:0}
+.mobile.practice #modal #panel:has(.labList) .eyebrow{display:none}
+.mobile.practice #modal #panel .labList{flex:1;min-height:0;height:auto;max-height:none;overflow:auto;touch-action:pan-y}
+.mobile.practice #modal #panel .labList .stylesLab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mobile.practice #modal #panel .labList .stylesLab button{padding:4px;font-size:14px}
+@media(orientation:landscape){
+ .mobile.practice #modal #panel:has(.labList){display:grid;grid-template-columns:140px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:3px 12px}
+ .mobile.practice #modal #panel .labList{grid-area:1/2/4/3}
+}
+
+.mobile #modal #panel .touchPages{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;font:15px B;padding:3px 0;color:#99e9df}
+.mobile #modal #panel .touchPages button{background:#121829;border:1px solid #ffffff36;min-height:33px;width:min(19vw,106px);font:22px/1 B}
+.mobile .touchPages button:disabled{opacity:.4}
+.mobile #modal #panel .touchPages+:is(.labList,.manual){display:flex;flex-direction:column;gap:4px;margin:0;padding:0}
+.mobile #modal #panel .touchPages+:is(.labList,.manual)>*{flex:none;margin-block:0}
+.mobile #modal #panel .touchPages+:is(.labList,.manual)>[hidden]{display:none}
+.mobile #modal #panel .labList .labRow{padding-block:4px}
+.mobile #modal #panel .labList .labRow :is(b,small){font-size:12px}
+.mobile #modal #panel .labList .labRow button{height:36px;flex-basis:36px}
+.mobile #modal #panel .labList h3{font-size:17px}
+.mobile #modal #panel .labList p{font-size:12px}
+.mobile #modal #panel .settings b{font-size:14px}
+.mobile #modal #panel .breakView .settings button{min-height:36px}
+.mobile #modal #panel .breakView .settings{gap:2px 6px}
+.mobile #modal #panel .breakView .heroDetails small{font-size:10px}
+@media(orientation:landscape){
+ .mobile.practice #modal #panel:has(.labList){grid-template-rows:auto 1fr auto auto}
+ .mobile.practice #modal #panel .labList{grid-area:1/2/5/3}
+ .mobile.practice #modal #panel .touchPages{grid-area:3/1;gap:4px;font-size:13px}
+ .mobile.practice #modal #panel .touchPages span{white-space:nowrap}
+ .mobile.practice #modal #panel .labFooter{grid-area:4/1}
+ .mobile.practice #modal #panel .labModes{grid-area:2/1}
+ .mobile.practice #modal #panel .labModes:not(.stylesLab) button,.mobile.practice #modal #panel .labFooter button{min-height:37px}
+}
+@media(orientation:portrait) and (max-height:720px){
+ .mobile #tools #graphicsBtn{width:112px;gap:4px;padding:0 6px;font-size:14px}
+ .mobile #graphics #nearbyScenery{font-size:16px;padding:7px}
+ .mobile #graphics #nearbyScenery small{display:none}
+}
+@media(orientation:landscape) and (max-height:365px),(orientation:portrait) and (max-height:630px){
+ .mobile #modal #panel .breakView .heroSheet{display:none}
+ .mobile #modal #panel .breakView .settings button{font-size:13px;min-height:32px}
+ .mobile #modal #panel .settings b{font:14px B}
+ .mobile #modal #panel .breakView{gap:5px}
+ .mobile #armory .upgradeBench>p,.mobile #armory .lootFeedback:has(+button:disabled):empty{display:none}
+ .mobile #armory .gunPager button{height:23px}
+ .mobile #armory .weaponColumns .affixes{grid-auto-rows:34px}
+ .mobile #armory .lootMod button{min-height:29px}
+ .mobile #armory .lootMod{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:340px){
+ .mobile.practice #modal #panel:has(.labList) h2{display:none}
+ .mobile #armory header nav{order:0}
+ .mobile #armory header :is(nav button,b,[data-act=exit]){font-size:13px;min-width:0;white-space:nowrap}
+ .mobile #armory header nav button{padding:2px 4px}
+}
+
+.mobile #armory .lootCompare:not(:has([data-rows]>div)) .statHeader{display:none}
+.mobile #armory .lootCompare:not(:has([data-rows]>div))::after{content:"Chưa có chỉ số cộng thêm";display:block;padding:8px 0;color:#afaec4;font:13px Be}
+.mobile #armory .comparison .lootFeedback{font:13px B;padding:4px 7px}
+.mobile #armory .weaponColumns .lootMod button{padding:3px 6px}
+.mobile #armory button:focus:not(:focus-visible){outline:none}
+@media(orientation:landscape) and (max-height:380px){
+ .mobile #armory .comparison .lootFeedback{position:absolute;bottom:6px;left:12px;font:13px B;max-width:31vw;pointer-events:none}
+ .mobile #armory .weaponColumns .lootMod{font:11px B}
+}
+
+.mobile #modal #panel:has(.swarm)>h2{display:block;position:static;font-size:22px}
+.mobile #modal #panel .swarm .armSpace{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.mobile #modal #panel .swarm #rack img{height:43%;max-height:118px}
+.mobile #modal #panel .swarm #rack small{display:block}
+.mobile #hud #autoControls button{gap:2px;letter-spacing:0;padding-inline:4px}
+@media(orientation:landscape) and (max-height:340px){
+ .mobile #modal #panel .swarm #rack img{height:32%}
+ .mobile #modal #panel .swarm #rack small{font-size:10px}
+}
+
+.mobile #modal #panel .lobbyFoot .plain{width:auto;flex:0 1 auto;margin:0;white-space:nowrap}
+
+/* Leave the arena clear. The wave and timer share one line in survival. */
+.mobile.playing #tools{z-index:3;display:flex;flex-wrap:nowrap;width:auto;right:var(--edge-r);gap:4px}
+.mobile.playing #tools :is(#hold,#battleMenu){width:42px;height:42px;padding:0;border-radius:12px;background:#101421b8}
+.mobile.playing #tools #battleMenu[aria-expanded=true]{border-color:#89ead9;color:#89ead9}
+.mobile.playing #tools #fpsCounter{display:block;top:calc(100% + 2px);padding:2px 5px;font-size:13px}
+.mobile.playing #tools #battleTray{
+ position:absolute;top:calc(100% + 23px);right:0;width:min(222px,72vw);
+ padding:8px;border:1px solid #ffffff29;border-radius:13px;
+ display:grid;gap:5px;background:#111624f5;color:#f6f6fa;box-shadow:0 5px 18px #0004;
+ max-height:calc(100dvh - var(--top) - var(--edge-b) - 66px);overflow-y:auto;touch-action:pan-y
+}
+.mobile.playing #battleTray #autoControls{position:static;display:grid;gap:5px}
+.mobile.playing #tools #battleTray :is(#autoControls button,#showFps){
+ display:flex;justify-content:space-between;width:100%;height:39px;min-height:0;
+ font:14px Be;padding:0 10px;gap:5px;background:#ffffff09;border:1px solid #ffffff1c
+}
+.mobile.playing #tools #battleTray #autoControls :is(#runToggle,#sitToggle){display:none}
+.mobile.playing #tools #battleTray button[aria-pressed=true]{color:#82ffe2;border-color:#68e4cb70;background:#133239}
+.mobile #battleTray :is(#buildStatus,#stanceBuff,#battleNumbers,#battleAmmo){position:static;max-width:none;text-align:left;font:14px/1.2 B;padding:0 4px;letter-spacing:.01em;color:#bcbdd1}
+.mobile #battleTray :is(#buildStatus,#stanceBuff,#battleAmmo){color:#f6d698}
+.mobile #battleTray :is(#battleNumbers,#battleAmmo,#buildStatus,#stanceBuff):empty{display:none}
+.mobile #battleTools{display:flex;gap:5px}
+.mobile.playing #tools #battleTools button{display:flex;flex:1;height:40px}
+.mobile.playing:not(.practice) #hud :is(#loadout,.points,#soulScore,#rays){display:none}
+.mobile.playing:not(.practice) #hud .stats{
+ left:var(--edge-l);top:var(--top);padding:5px 8px 4px;width:clamp(103px,23vw,134px);
+ clip-path:none;background:linear-gradient(105deg,#0e121fdf,#0c1020a1);
+ border:0;border-radius:8px;display:grid;row-gap:3px
+}
+.mobile.playing:not(.practice) #hud .stats .life{line-height:15px;gap:4px;font-size:13px}
+.mobile.playing:not(.practice) #hud .life strong{font-size:19px;line-height:14px}
+.mobile.playing:not(.practice) #hud .life b{font-size:16px}
+.mobile.playing:not(.practice) #hud .stats :is(.stamina,.bar){margin:0;height:4px;border-radius:4px;box-shadow:none}
+.mobile.playing:not(.practice) #hud .stats>.bar{height:6px}
+.mobile.playing:not(.practice) #hud #energy{display:flex;align-items:center;gap:5px;font:13px/15px B;white-space:nowrap;margin:0}
+.mobile.playing:not(.practice) #hud #energy .bar{flex:1;background:#fff2}
+.mobile.playing:not(.practice) #hud #wave{
+ display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+ width:max-content;max-width:calc(100vw - var(--edge-l) - var(--edge-r) - 284px);
+ min-width:0;clip-path:none;gap:2px 9px;background:#0d1121bb;border-radius:8px;
+ font:15px/18px B;letter-spacing:.02em;padding:4px 10px
+}
+.mobile.playing:not(.practice) #hud #wave small{font:14px/16px B;color:#ffcf96;white-space:nowrap}
+.mobile.playing:not(.practice) #hud #wave #boss{flex:0 0 100%;height:5px;border-radius:5px}
+.mobile.playing #hud #runeTracker{
+ left:var(--edge-l);top:calc(var(--top) + 62px);gap:4px;padding:3px 6px 3px 4px;
+ border:0;border-radius:7px;background:#0d1121bc
+}
+.mobile.playing #hud #runeTracker svg{width:19px;height:19px;filter:none}
+.mobile.playing #hud #runeTracker>div:not(#runeNews){display:flex;align-items:center;gap:6px}
+.mobile.playing #hud #runeTracker :is(strong,small){margin:0;font:13px/15px B;letter-spacing:0}
+.mobile.playing #hud #runeNews{width:max-content;max-width:42vw;padding:4px 6px;font:13px/15px B}
+.mobile.playing #hud #notice{top:calc(var(--top) + 42px);font:14px/16px B;max-width:42vw}
+@media(max-width:575px){
+ .mobile.playing:not(.practice) #hud #wave{left:calc(50% + 8px);max-width:calc(100vw - var(--edge-l) - var(--edge-r) - 210px);gap:1px 5px;padding:4px 6px}
+ .mobile.playing:not(.practice) #hud #wave :is(#left,#round){font:13px/16px B;white-space:normal}
+ .mobile.playing #hud #notice{top:calc(var(--top) + 115px);max-width:80vw}
+ .mobile.playing #hud #runeTracker>div:not(#runeNews){gap:3px}
+ .mobile.playing #hud #runeTracker :is(strong,small){font-size:12px}
+}
+@media(max-height:375px) and (orientation:landscape){
+ .mobile.playing #tools #battleTray{width:min(320px,62vw);grid-template-columns:1fr 1fr;gap:4px;padding:6px}
+ .mobile.playing #battleTray #autoControls{display:contents}
+ .mobile.playing #battleTray #autoControls :is(#buildStatus,#stanceBuff){grid-column:1/-1}
+ .mobile.playing #tools #battleTray :is(#autoControls button,#showFps){font:14px B;padding-inline:6px}
+ .mobile.playing #tools #battleTray #battleTools button{min-width:0;padding:4px}
+ .mobile #battleTray :is(#battleNumbers,#battleAmmo){align-self:center}
+}
+
+/* Forge. Keep all weapon actions in the workshop. On wide phones the
+   comparison and the upgrade bench share one view, as on desktop. */
+.mobile #armory[open]{gap:4px}
+.mobile #armory header{padding-bottom:4px}
+.mobile #armory header :is(button,b){white-space:nowrap;min-height:30px}
+.mobile #armory .lootWrap{gap:7px}
+.mobile #armory .specs{min-width:0}
+.mobile #armory .items .gunCard{padding:2px 1px;overflow:hidden;min-width:0;max-height:none}
+.mobile #armory .items .gunMeta,.mobile #armory .gunCard .gunTitle{font:12px/1.05 B;white-space:normal}
+.mobile #armory .items .gunCard .gunFlags{font:11px/1.08 B}
+.mobile #armory .gunCard .cardTop{height:12px;font:12px B}
+.mobile #armory .gunCard img{max-height:66px}
+.mobile #armory .bagPages{padding-top:3px}
+.mobile #armory .bagPages button{height:29px;min-height:29px}
+.mobile #armory :is(.comparison,.upgradeBench,.gunSheet,.weaponColumns){gap:3px;min-width:0}
+.mobile #armory .weaponControls{padding:3px 0 0}
+.mobile #armory .weaponControls .mainActions{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.mobile #armory .weaponControls .gunModes{margin-top:3px;gap:3px}
+.mobile #armory .modesTitle{display:none}
+.mobile #armory :is(.weaponControls,.targeted) button{font:13px/1.04 B;min-height:30px;height:auto;margin:0;min-width:0;padding:2px}
+.mobile #armory .weaponControls .gunModes button{color:#c7cbdc;min-height:29px}
+.mobile #armory .weaponControls .gunModes button[aria-pressed=true]{color:#85faff}
+.mobile #armory .gunPager[hidden],.mobile #armory [data-rows]>[hidden]{display:none}
+.mobile #armory .lootHead{gap:5px}
+.mobile #armory .lootHead img{height:32px}
+.mobile #armory .lootStats,.mobile #armory .lootStats b{margin:0}
+.mobile #armory .lootStats>div{min-width:0;font:12px/1 B;padding:4px 0}
+.mobile #armory .lootStats b{font:16px/1.1 B}
+.mobile #armory .sectionLine{margin:0;height:26px;flex:none}
+.mobile #armory .sectionLine p{font:13px/1.1 B}
+.mobile #armory .gunPager button{height:26px;width:31px}
+.mobile #armory .gunPager:not([hidden]){font:14px B;gap:4px}
+.mobile #armory .weaponColumns [data-rows]{flex:1 1 0;gap:0;grid-auto-rows:20px}
+.mobile #armory .weaponColumns .affixes{grid-auto-rows:35px}
+.mobile #armory .weaponColumns .lootMod{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px;font:13px/1.08 B}
+.mobile #armory .weaponColumns .lootMod button{min-height:29px;padding:2px 5px;white-space:nowrap;font:13px B}
+.mobile #armory :is(.upgradeBench,.lootHead) h3{font:17px/1.15 B;margin:0}
+.mobile #armory .upgradeBench .lootFeedback,.mobile #armory .comparison .signature{min-height:0;font:13px/1.16 B;padding:4px 6px}
+.mobile #armory .upgradeBench .lootFeedback{min-height:36px;display:flex;align-items:center}
+.mobile #armory .upgradeBench [data-act=up]{font:16px/1.1 B;min-height:32px;padding:3px}
+.mobile #armory .upgradeBench .targeted{padding:0 0 4px}
+.mobile #armory .targeted p,.mobile #armory .upgradeBench>p{font:13px/1.15 B;margin:1px 0 3px}
+.mobile #armory .targeted .gunModes{gap:3px}
+.mobile #armory .specs:has(.materials){display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.mobile #armory .specs:has(.materials)>:not(.materials){flex:none;font:13px/1.18 Be;margin:0}
+.mobile #armory .specs:has(.materials)>h3{font:19px B}
+.mobile #armory .specs:has(.materials)>.lootActions{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4px}
+.mobile #armory .specs:has(.materials)>.lootFeedback{padding:5px 8px}
+.mobile #armory .materials{flex:1;min-height:0;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));align-content:start;gap:4px}
+.mobile #armory .materials button{font:15px/1.1 B;text-align:left;padding:5px 7px;white-space:normal}
+.mobile #armory .materials small{display:block;font:11px/1.3 Be;margin-top:3px}
+@media(orientation:landscape){
+ .mobile #armory:not(.bulkMode) .lootWrap:not(:has(.materials)){grid-template-columns:clamp(174px,23vw,300px) minmax(0,1fr)}
+ .mobile #armory .invBar :is(button,select){min-height:30px;font-size:13px;padding:2px 4px}
+ .mobile #armory .invBar select{width:0}
+ .mobile #armory .lootHead img,.mobile #armory .lootHead small{display:none}
+}
+@media(orientation:landscape) and (min-width:720px) and (min-height:350px){
+ .mobile #armory[data-tab=forge] .weaponColumns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:7px}
+ .mobile #armory[data-tab=forge] .gunSheet{display:flex}
+ .mobile #armory .upgradeBench{border-left:1px solid #ffffff25;padding:0 0 0 7px}
+ .mobile #armory .weaponColumns .lootCompare{font:13px/1.1 B}
+ .mobile #armory .gunSheet .comparison .lootStats b small{font:11px B}
+}
+@media(orientation:portrait),(max-width:719px),(max-height:349px){
+ .mobile #armory[data-tab=forge] .gunSheet{display:contents}
+ .mobile #armory[data-tab=forge] .comparison{display:none}
+ .mobile #armory[data-tab=forge] .weaponControls{order:2}
+ .mobile #armory .upgradeBench .lootFeedback{min-height:22px}
+}
+@media(orientation:portrait){
+ .mobile #armory:not(.bulkMode) .lootWrap:not(:has(.materials)){grid-template-rows:clamp(146px,21dvh,226px) minmax(0,1fr)}
+ .mobile #armory .invBar :is(button,select){min-height:30px}
+ .mobile #armory .upgradeBench .lootFeedback{font:14px/1.14 B}
+ .mobile #armory .weaponColumns .affixes{grid-auto-rows:38px}
+ .mobile #armory .weaponColumns .lootMod,.mobile #armory .weaponColumns .lootMod button{font-size:14px}
+ .mobile #armory .specs:has(.materials)>.lootActions button{white-space:normal;padding:2px}
+}
+@media(max-height:380px),(orientation:portrait) and (max-height:720px){
+ .mobile #armory .upgradeBench>p,.mobile #armory .comparison .statHeader,.mobile #armory .lootHead :is(img,small){display:none}
+ .mobile #armory .upgradeBench .lootFeedback{min-height:0;font-size:12px;padding:2px 5px}
+ .mobile #armory .weaponColumns .affixes{grid-auto-rows:32px}
+ .mobile #armory :is(.weaponControls,.targeted) button{min-height:27px;font-size:12px}
+ .mobile #armory .upgradeBench [data-act=up]{min-height:29px;font-size:14px}
+}
+
+.mobile #armory .specs .materials{grid-auto-rows:max-content;min-height:0;overflow-y:auto}
+.mobile #armory .specs .materials button{display:block;height:auto;max-height:none;min-height:42px;line-height:1.2}
+.mobile #armory .materials button small{height:auto;max-height:none;white-space:normal;text-overflow:clip}
+.mobile #armory .specs:has(.materials)>.lootFeedback{min-height:0}
+.mobile #armory .specs:has(.materials)>.lootActions button{min-height:31px}
+.mobile #armory .inventory .gunCard .gunId{font:12px/1 B}
+.mobile #armory .lootStats>div>b small{margin-left:4px;vertical-align:middle}
+.mobile #armory .sectionLine h3{color:#ffcf88}
+.mobile #armory .upgradeBench>h3 .benchTag{display:none}
+.mobile #armory .upgradeBench>h3 .benchGun{display:block}
+.mobile #armory .gunCard .gunMeta .gunFlags{max-width:100%}
+.mobile #armory .gunSheet .comparison .lootFeedback{position:static;max-width:none}
+@media(orientation:landscape) and (min-width:720px) and (min-height:350px){
+ .mobile #armory .upgradeBench>h3 .benchTag{display:block}
+ .mobile #armory .upgradeBench>h3 .benchGun{display:none}
+ .mobile #armory .gunSheet .lootCompare .statHeader{display:grid;font:12px B;opacity:.82}
+ .mobile #armory .gunSheet .lootHead small{display:none}
+ .mobile #armory .comparison .sectionLine p{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:380px){
+ .mobile #armory .weaponColumns .affixes{grid-auto-rows:30px}
+ .mobile #armory .weaponColumns .lootMod button{min-height:26px;font-size:12px}
+ .mobile #armory .gunSheet .lootCompare .statHeader{display:none}
+}
+@media(orientation:landscape) and (max-height:349px),(orientation:portrait) and (max-height:635px){
+ .mobile #armory[data-tab=forge] .weaponControls .gunModes{display:none}
+ .mobile #armory .specs:has(.materials)>p{font:12px/1.1 B}
+ .mobile #armory .specs:has(.materials)>h3{font-size:16px}
+ .mobile #armory .weaponColumns .affixes{grid-auto-rows:29px}
+ .mobile #armory .upgradeBench .lootFeedback{min-height:0}
+ .mobile #armory :is(.upgradeBench,.gunSheet,.weaponColumns){gap:2px}
+ .mobile #armory .gunSheet .lootHead small,.mobile #armory .gunSheet .lootHead img{display:none}
+ .mobile #armory.bulkMode .bulkBar .bulkQuick{margin-top:2px}
+ .mobile #armory.bulkMode .bulkBar button{min-height:25px}
+}
+@media(orientation:portrait) and (max-width:360px){
+ .mobile #armory .weaponColumns .lootMod{font-size:12px}
+ .mobile #armory header nav button{padding-inline:1px}
+ .mobile #armory .bulkBar .bulkTiers button{font-size:12px;white-space:normal;padding-inline:1px}
+}
+
+.mobile #armory .specs:has(.materials){position:relative}
+.mobile #armory .specs:has(.materials)>.feedPages{position:absolute;top:0;right:0}
+.mobile #armory .specs:has(.materials)>h3{padding-right:110px;font:17px/1.1 B;min-height:26px;display:block}
+.mobile #armory .specs:has(.materials)>.lootActions button{white-space:normal}
+.mobile #armory .specs .materials button[aria-pressed=true]{color:#c0fcf7;background:#123842;border-color:#82f4ee}
+.mobile #armory .specs:has(.materials)>p{line-height:1.2}
+.mobile #armory .specs .materials{grid-template-rows:none}
+
+/* The origin tracks the same safe-area adjusted aim point as the FX canvas. */
+.mobile.playing #hud #actions{position:absolute;width:0;height:0;overflow:visible;pointer-events:none;--key:52px;--step:61px}
+.mobile.playing #hud #actions button{
+ position:absolute;width:var(--key);height:var(--key);padding:0;touch-action:none;
+ left:calc(var(--step)*var(--x));top:calc(var(--step)*var(--y));translate:-50% -50%;
+ border:1px solid #9ae8eb94;box-shadow:inset 0 0 0 3px #101a2b80,0 2px 5px #09092366;
+ background:radial-gradient(circle at 50% 25%,#26384ce6,#0d1221ed);gap:1px
+}
+.mobile.playing #hud #actions button span{font:12px/1 B;letter-spacing:0}
+.mobile.playing #hud #actions #duckBtn{--x:-1.38;--y:.32;border-color:#e8e6d891}
+.mobile.playing #hud #actions #duckBtn[aria-pressed=true]{background:#904226}
+.mobile.playing #hud #actions [data-skill=dash]{--x:-1.28;--y:-.74;width:calc(var(--key) + 4px);height:calc(var(--key) + 4px);border-color:#93fff5}
+.mobile.playing #hud #actions [data-skill=pulse]{--x:-.56;--y:-1.52}
+.mobile.playing #hud #actions #heroSkillBtn{--x:.51;--y:-1.44;border-color:var(--hero-hue,#ffd981)}
+.mobile.playing #hud #actions button:active{filter:brightness(1.45)}
+@media(max-height:370px),(max-width:359px){
+ .mobile.playing #hud #actions{--key:46px;--step:54px}
+ .mobile.playing #hud #actions button span{font-size:11px}
+}
+#rotateHint{margin:auto;padding:20px 8px;border:0;background:transparent;color:#fff9ee;text-align:center;width:min(92vw,380px)}
+#rotateHint::backdrop{background:#070d1ccc;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+#rotateHint svg{width:124px;height:102px;color:#8ef9e4}
+#rotateHint h2{font:clamp(28px,8vw,36px)/1.12 B;margin:14px 0 28px}
+#rotateHint button:focus{outline:none}
+#rotateHint button{margin:auto;background:#182536b8;min-height:46px;border:1px solid #9ee9e38f;color:#d9fff9;border-radius:7px;padding:9px 22px;font:16px Be}
+@media(prefers-reduced-motion:no-preference){
+ #rotateHint[open] svg g{transform-origin:center;animation:turnPhone 2.8s ease-in-out 3}
+ @keyframes turnPhone{0%,15%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+}
+
+/* In auto mode Dash occupies the aim pad. The rest of the canvas still aims. */
+.mobile.playing #hud #actions.autoAim [data-skill=dash]{
+ --x:0;--y:0;width:calc(var(--key) + 16px);height:calc(var(--key) + 16px);
+ background:radial-gradient(circle at 50% 20%,#285666ef,#0d1b2afb);
+ border:2px solid #9ff9ee;box-shadow:inset 0 0 0 3px #081223b0,0 2px 6px #09141dae
+}
+.mobile.playing #hud #actions.autoAim [data-skill=dash] .skillArt{--icon:32px}
+.mobile.playing #hud #actions.autoAim [data-skill=dash] span{font-size:14px}
+.mobile.playing #hud #actions.autoAim #duckBtn{--x:-1.39;--y:0}
+.mobile.playing #hud #actions.autoAim [data-skill=pulse]{--x:-.91;--y:-1.14}
+.mobile.playing #hud #actions.autoAim #heroSkillBtn{--x:.32;--y:-1.37}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>HALITE · Tạo map</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="editor.css"></head>
+<body>
+<header>
+ <a href="./" title="Về menu" aria-label="Về menu">‹ <i>HALITE</i></a>
+ <button id="library">Bản đồ ▾</button>
+ <input id="name" maxlength="40" aria-label="Tên bản đồ" title="Đổi tên · F2">
+ <span id="saved" role="status"></span>
+ <button id="undo" title="Hoàn tác · Ctrl Z">↶</button><button id="redo" title="Làm lại · Ctrl Y">↷</button>
+ <button id="save">Lưu</button><button id="assign">9 màn</button><button id="play" class="accent">▶ Chơi thử <kbd>F6</kbd></button>
+</header>
+<main>
+ <aside>
+  <nav id="tools">
+   <button data-mode="pick">↖ Chọn</button><button data-mode="prop">♠ Mẫu</button>
+   <button data-mode="zone">◉ Quái</button><button data-mode="rune">✧ Rune</button>
+   <button data-mode="start">⚑ Bắt đầu</button><button data-mode="gate">◈ Gate</button>
+   <button data-mode="brush">✎ Vẽ nền</button><button data-mode="pan">✥ Di chuyển</button>
+   <button data-mode="lamp">☀ Đèn</button><button data-mode="fog">≋ Sương</button><button data-mode="erase">× Xóa</button>
+  </nav>
+  <section id="settings">
+   <div id="paint">
+    <div class="tiles" id="swatches"></div>
+    <label>Cỡ cọ <output id="metres"></output></label><input aria-label="Cỡ cọ" id="brush" type="range" min=".5" max="12" step=".25" value="2.5">
+    <label>Độ đậm <output id="strength"></output></label><input aria-label="Độ đậm" type="range" id="opacity" min=".1" max="1" step=".05" value=".8">
+   </div>
+   <div id="sample">
+    <select id="group" aria-label="Nhóm mẫu"></select>
+    <div class="tiles" id="tiles"></div>
+    <label>Tỉ lệ <output id="percent"></output></label><input aria-label="Tỉ lệ" type="range" id="scale" min=".25" max="4" step=".05" value="1">
+    <div class="pair"><label><input type="checkbox" id="flip">Lật ảnh</label><label id="wall"><input type="checkbox" id="block">Va chạm</label></div>
+   </div>
+   <div id="task">
+    <label for="guard">Nhiệm vụ Rune</label><select id="guard"><option value="-1">Giữ vòng</option><option value="0">Chúa tinh thể</option><option value="1">Rồng bay</option><option value="2">Sâu khổng lồ</option></select>
+    <label>Giữ vòng (giây)<input id="hold" type="number" value="7" min="0" max="60"></label>
+   </div>
+   <div id="wave">
+    <label for="kind">Loại quái</label><select id="kind"></select>
+    <label>Số lượng<input id="count" type="number" min="1" max="1000" value="8"></label>
+    <label>Bán kính (m)<input id="range" type="number" value="8" min="4" max="36" step=".5"></label>
+   </div>
+   <div id="mist">
+    <label>Màu sương<input type="color" id="fogColor" value="#bfd8ed"></label>
+    <label>Bán kính (m)<input id="fogRadius" type="number" min=".5" step=".25" max="20" value="6"></label>
+    <label>Độ dày <output id="fogLabel"></output></label><input aria-label="Độ dày" id="fogPower" type="range" min=".05" max="1" step=".05" value=".45">
+   </div>
+   <div id="light">
+    <label>Màu đèn<input type="color" id="color" value="#ffb046"></label>
+    <label>Bán kính (m)<input id="spread" type="number" value="5" min="1" max="24"></label>
+    <label>Độ sáng <output id="powerLabel"></output></label><input aria-label="Độ sáng" id="power" type="range" min=".05" max="2" step=".05" value="1">
+   </div>
+   <div id="exit"><label for="skin">Cổng qua màn</label><select id="skin"></select><img id="gateArt" alt="Cổng qua màn"></div>
+   <p id="help"></p>
+   <div id="selection"><button id="again">Đặt tiếp</button> <button id="remove">Xóa mục</button></div>
+  </section>
+  <footer id="stats"></footer>
+ </aside>
+ <article>
+  <canvas id="map" aria-label="Bản đồ đảo"></canvas>
+  <div id="view"><button id="minus" aria-label="Thu nhỏ">−</button><button id="fit" title="Xem toàn đảo">100%</button><button id="plus" aria-label="Phóng to">+</button></div>
+  <div id="hint" role="status"></div>
+  <div id="bottom"><span id="coord"></span><span id="mouse">Kéo để di chuyển · Lăn để zoom · Ctrl + lăn đổi tỉ lệ</span><button id="guides">Lớp hỗ trợ</button></div>
+ </article>
+</main>
+<dialog id="files"><form method="dialog"><button aria-label="Đóng">×</button></form><h2>Bản đồ của bạn</h2>
+ <div id="docs"></div>
+ <div class="pair"><button id="link">Tạo link</button><button id="copy">Lưu bản sao</button><button id="download">Xuất tệp</button><button id="upload">Nhập tệp</button><input type="file" accept=".json" id="inputFile" hidden></div>
+ <h3>Tạo bản đồ mới</h3><button id="empty" class="accent">＋ Đảo trống</button><div id="islands"></div>
+ <p>Map lưu trên trình duyệt này. Trên PC, chạy XuatMapWeb.cmd rồi nhập tệp .halite.json. Nền PC giữ nguyên cây và địa hình gốc, bạn có thể đặt thêm mẫu mới.</p>
+</dialog>
+<dialog id="send"><form method="dialog"><button aria-label="Đóng">×</button></form><h2>Gửi bản đồ</h2>
+<p>Link chứa bản sao của map hiện tại. Người có link có thể chơi hoặc lưu một bản riêng. Nếu sửa map, hãy tạo link mới.</p>
+<input id="url" readonly aria-label="Link bản đồ"><div class="pair"><button id="clip" class="accent">Sao chép link</button><button id="share" hidden>Chia sẻ…</button></div>
+<p id="copyResult" role="status"></p></dialog>
+<dialog id="received"><h2 id="sharedName"></h2><p id="summary"></p><div class="pair"><button id="try" class="accent">▶ Chơi ngay</button><button id="keep">Lưu bản sao</button><button id="skip">Đóng</button></div></dialog>
+<dialog id="journey"><form method="dialog"><button aria-label="Đóng">×</button></form><h2>Đi cảnh · 9 màn</h2><div id="slots"></div><p>Mỗi màn dùng bản lưu mới nhất của map đã gán.</p><button class="accent" id="apply">Lưu 9 màn</button></dialog>
+<script type="module">
+import {mobile} from './mobile.js'
+if(mobile)location.replace('./')
+else await import('./editor.js')
+</script></body></html>
